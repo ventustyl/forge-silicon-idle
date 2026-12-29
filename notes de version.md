@@ -2,6 +2,14 @@
 
 La version la plus récente est en haut. La numérotation repart de la V1 avec le jeu en fichiers séparés.
 
+## V10 — 29 décembre 2026
+
+- Frein aux autoclickers : 15 clics comptés par seconde au maximum, et une cadence de robot perd combo, critiques et PARFAITS tant qu'elle dure. Maintenir Espace n'est pas concerné.
+
+## V9 — 29 décembre 2026
+
+- L'onglet ARCHIVES devient une boîte de réception : nouvelles en haut, filtres, et une grande fenêtre pour lire. Les titres ne sont plus coupés.
+
 ## V8 — 29 décembre 2026
 
 - Horloge, température, alimentation et mémoire tampon ne s'affichent plus qu'une fois, dans le moniteur, avec leurs limites, leurs alertes et leurs explications au survol.

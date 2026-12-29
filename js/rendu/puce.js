@@ -183,7 +183,7 @@ function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&2
 function confetti(){const cols=['#3dffa0','#39d6ff','#ffae3d','#b48cff','#ffd84d'];for(let i=0;i<120;i++)sparks.push({x:W/2+rnd(-60,60),y:H*.35,vx:rnd(-380,380),vy:rnd(-520,-80),life:rnd(1,2.2),c:cols[i%5]})}
 
 $('#stage').addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  if(fanPos().some(([fx,fy])=>Math.hypot(fx-x,fy-y)<fanR()+1)){S.fanClicks++;T.fanBoost=1;sfx('tick');floats.push({x,y:y-20,t:'🌀',life:.5,c:'#39d6ff',s:14});return}if(hitSP(x,y)||hitVip(x,y)||hitV8(x,y)||hitV9(x,y))return;if(!hitFoe(x,y)&&!hitBug(x,y))doClick(x,y)});
+  if(fanPos().some(([fx,fy])=>Math.hypot(fx-x,fy-y)<fanR()+1)){S.fanClicks++;T.fanBoost=1;sfx('tick');floats.push({x,y:y-20,t:'🌀',life:.5,c:'#39d6ff',s:14});return}if(hitSP(x,y)||hitVip(x,y)||hitV8(x,y)||hitV9(x,y))return;const k=cadence(e,'souris');if(k&&!hitFoe(x,y)&&!hitBug(x,y))doClick(x,y,false,k===2)});
 // ESPACE = clic sur la puce. On bloque l'activation du bouton qui aurait le focus.
 addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
   if(miniKey(e))return;
@@ -191,7 +191,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagNam
   if($('#term').classList.contains('on'))return;
   if($('#scene').classList.contains('on')){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)advScene()}else if(e.key==='Escape'&&SC&&!SC.waiting)$('#scSkip').click();return}
   if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();if((e.repeat&&!(S.hold&&performance.now()-T.lastRep>100))||$('#modal').classList.contains('on'))return;if(e.repeat)T.lastRep=performance.now();
-    const c=randCell();S.keys++;T.keyFlash=1;doClick(c?c.x:W/2,c?c.y:H*.35);return}
+    const c=randCell(),x=c?c.x:W/2,y=c?c.y:H*.35,k=cadence(e,'espace');if(!k)return;S.keys++;T.keyFlash=1;doClick(x,y,false,k===2);return}
   if(e.repeat)return;if(shortcut(e))return;const s=SK.find(x=>x.key===e.key);if(s)useSkill(s)});
 addEventListener('keyup',e=>{if(e.code==='Space'&&e.target.tagName!=='TEXTAREA')e.preventDefault()});
 function randCell(){if(!L.dies||!L.dies[S.cl.length-1])return null;const i=pickCluster(),k=Math.floor(Math.random()*S.cl[i].cores);return{...cell(i,k),i,k}}

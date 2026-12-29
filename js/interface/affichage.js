@@ -100,7 +100,6 @@ $('#list').addEventListener('click',e=>{
   if(e.target.closest('[data-arbre]')){arbreOuvre();return}
   const tc=e.target.closest('[data-talc]');if(tc&&e.target.closest('.buy')){talBuy(tc.dataset.talc);return}
   const rj=e.target.closest('[data-rj]');if(rj){const el=$('#list').querySelector(`[data-r="${rj.dataset.rj}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');sfx('tick')}return}
-  const ah=e.target.closest('.arc:not(.lock) .ah');if(ah){const a=ah.parentElement;a.classList.toggle('open');if(!S.arcRead[a.dataset.a]){S.arcRead[a.dataset.a]=1;const n=a.querySelector('.new');if(n)n.remove();lastSig=''}sfx('tick');return}
   const c=e.target.closest('.card');if(!c||!e.target.closest('.buy'))return;
   if(c.dataset.k){const [id,i]=c.dataset.k.split(':');const u=UP.find(x=>x.id===id);
     if(u.id==='cluster'&&S.chapter>=u.ch&&upLvl(u,0)<u.max&&batch(u,0).cost<=S.money){chooseType(u);return}

@@ -30,7 +30,7 @@ function frame(now){
   tickOrbs();tickBurn(dt);tickFrag();tickSP(dt);tickVip(dt);tickResc(dt);T.bph+=dt/TEMPO[tempo()];T.keyFlash=Math.max(0,T.keyFlash-dt*4);T.billGlow=Math.max(0,T.billGlow-dt*2);
   // buffs / events
   T.buffs=T.buffs.filter(b=>b.until>S.time);
-  if(S.life>=30&&S.time>=T.nextEvent&&!T.arbre&&!T.stats)fireEvent(); // pas d'événement tant qu'un plein écran couvre la puce
+  if(S.life>=30&&S.time>=T.nextEvent&&!T.arbre&&!T.stats&&!avOuverte())fireEvent(); // pas d'événement tant qu'une fenêtre de lecture couvre la puce
   acc1+=dt;
   if(acc1>=1){statTick(acc1);
     T.rate=T.rate?T.rate*.6+T.earnAcc/acc1*.4:T.earnAcc/acc1;T.earnAcc=0;acc1=0;

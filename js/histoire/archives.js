@@ -1,4 +1,4 @@
-/* histoire/archives.js — archives et fragments de mémoire */
+/* histoire/archives.js — archives et fragments de mémoire (affichage : interface/archives.js) */
 'use strict';
 /* ---- archives: e-mails and logs from Forge's past, recovered as memory fragments ---- */
 const ARCH=[
@@ -34,16 +34,6 @@ function unlockArc(id){
   const a=ARCH.find(x=>x.id===id);if(!a||S.arc[id])return;S.arc[id]=1;$('#tabArc').style.display='';if(T.tab!=='arc')dot('arc',1);lastSig='';
   note('🗄','Archive récupérée : '+a.subj);if(S.time>3)say('SYS',`🗄 Archive récupérée : <b>${esc(a.subj)}</b> — onglet ARCHIVES`);
   if(Object.keys(S.arc).length===2&&!S.flags.t_arc){S.flags.t_arc=1;say('MAYA',"Ces vieux fichiers… Je croyais les avoir effacés. Si NEURON les retrouve, il finira par tout savoir.")}
-}
-function arcList(){
-  const n=Object.keys(S.arc).length;
-  let h=`<div class="section">${n} / ${ARCH.length} ARCHIVES · ${S.fragN} FRAGMENTS ▒ ATTRAPÉS</div><div class="ms" style="line-height:1.5;margin-bottom:4px">Des fragments ▒ de mémoire apparaissent parfois sur la puce. Attrape-les pour récupérer de vieux e-mails et logs. Certains fichiers ne s'ouvrent qu'avec le bon mot de passe, dans le terminal.</div>`;
-  for(const a of ARCH){
-    if(!S.arc[a.id]){h+=`<div class="arc lock"><div class="ah"><span>🔒</span><div><b>Archive chiffrée</b><small>${a.src==='secret'?'à déchiffrer dans le terminal':a.src==='world'?'à trouver lors d\'une expédition':'fragment ▒ · à partir du chapitre '+((a.ch||0)+1)}</small></div></div></div>`;continue}
-    h+=`<div class="arc ${a.k} ${a.src==='secret'?'secret':''}" data-a="${a.id}"><div class="ah"><span>${a.k==='mail'?'✉':'▤'}</span><div><b>${esc(a.subj)}</b><small>${esc(a.file)} · ${esc(a.date)}</small></div>${S.arcRead[a.id]?'':'<span class="new">NOUVEAU</span>'}</div>
-    <div class="ab"><div class="meta">De : ${esc(a.from)}<br>À : ${esc(a.to)}<br>Date : ${esc(a.date)}</div>${esc(a.body)}</div></div>`;
-  }
-  return h;
 }
 
 /* ---- memory fragments: glitches to catch on the stage ---- */
