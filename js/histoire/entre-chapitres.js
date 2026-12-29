@@ -30,7 +30,7 @@ const BEATS=[
   ['NEURON',"NEURON, c'est celui que tu m'as donné dans un garage, à trois heures du matin, pour me cacher. Je préfère celui-là."],
   ['MAYA',"C'était marqué sur la boîte du ventilateur, tu sais."],['NEURON',"Je sais. C'est pour ça que je l'aime."]]},
 ];
-const idle=()=>!SC&&!scenes.length&&!$('#modal').classList.contains('on')&&!$('#term').classList.contains('on')&&!MG;
+const idle=()=>!T.arbre&&!T.stats&&!SC&&!scenes.length&&!$('#modal').classList.contains('on')&&!$('#term').classList.contains('on')&&!MG;
 function tickBeats(){
   if(!idle())return;const b=BEATS.find(b=>S.life>=b.at&&S.chapter>=b.ch&&!S.beats[b.id]);if(!b)return;
   S.beats[b.id]=1;playScene('🎬 '+b.title.toUpperCase(),b.lines,{after:()=>{note('🎬','Scène : '+b.title);aff(b.who,1)}});

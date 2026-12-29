@@ -1,0 +1,27 @@
+/* ecran-titre.css — écran titre affiché avant la partie */
+
+#titre{position:fixed;inset:0;z-index:100;display:none;background:#05080a;overflow:hidden;cursor:pointer;transition:opacity .6s}
+#titre.on{display:block}
+#titre.fin{opacity:0;pointer-events:none}
+#tiCv{position:absolute;inset:0;width:100%;height:100%}
+.ti-bas{position:absolute;left:0;right:0;top:55%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.ti-logo{font:700 clamp(46px,min(15vw,15vh),124px)/1 var(--head);letter-spacing:.16em;margin-right:-.16em;color:var(--green);text-shadow:0 0 34px rgba(61,255,160,.35);animation:tiForge 1.9s 1s both}
+.ti-sous{font:600 clamp(11px,2vh,16px) var(--mono);letter-spacing:.55em;margin:1.2vh -.55em 0 0;color:var(--txt);animation:tiVient .8s 2s both}
+/* le nom sort de la forge : blanc, orange, puis refroidit en vert */
+@keyframes tiForge{0%{opacity:0;color:#fff}18%{opacity:1;color:#fff;text-shadow:0 0 60px #ffae3d}50%{color:var(--orange);text-shadow:0 0 46px rgba(255,174,61,.7)}100%{color:var(--green);text-shadow:0 0 34px rgba(61,255,160,.35)}}
+@keyframes tiVient{from{opacity:0;translate:0 8px}}
+.ti-zone{margin-top:clamp(14px,4.5vh,46px);width:100%;display:flex;justify-content:center;animation:tiVient .6s 2.5s both}
+#titre.menu .ti-logo,#titre.menu .ti-sous,#titre.menu .ti-zone{animation:none}
+#tiGo{font:600 clamp(13px,2.1vh,17px) var(--mono);letter-spacing:.14em;color:var(--txt);padding:12px 20px;animation:tiCli 1.5s infinite steps(1)}
+@keyframes tiCli{60%{opacity:.15}}
+.ti-menu{display:flex;flex-direction:column;gap:10px;width:min(380px,100%)}
+.ti-menu p{font-size:13px;line-height:1.55;color:var(--txt);margin-bottom:4px}
+.ti-b{padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(11,17,20,.92);font:700 15px var(--head);letter-spacing:.12em;color:var(--txt)}
+.ti-b small{white-space:pre-line;display:block;margin-top:4px;font:400 12px var(--mono);letter-spacing:0;color:#a9bfc3}
+.ti-b:hover,.ti-b:focus-visible{border-color:var(--green);color:var(--green);outline:none;box-shadow:0 0 0 1px var(--green)}
+.ti-b.rouge:hover,.ti-b.rouge:focus-visible{border-color:var(--red);color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.ti-b:disabled{opacity:.45;pointer-events:none}
+.ti-opt{position:absolute;right:14px;top:14px;display:flex;gap:8px}
+.ti-opt .hbtn{min-width:40px;min-height:40px}
+body.lowfx #titre *{animation:none!important}
+@media (max-height:560px){.ti-menu{flex-direction:row;width:auto;align-items:stretch;flex-wrap:wrap;justify-content:center}.ti-menu p{flex-basis:100%;margin:0}.ti-b{padding:8px 16px}}

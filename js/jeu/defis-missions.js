@@ -27,6 +27,7 @@ function fireEvent(){
   if(Object.keys(S.sp||{}).length)pool.push(['sp',22]);
   pool.push(...v8Pool());
   let r=Math.random()*pool.reduce((a,p)=>a+p[1],0),ev;for(const p of pool){if((r-=p[1])<0){ev=p[0];break}}
+  if(ev)S.stat.ev[ev]=(S.stat.ev[ev]||0)+1;
   if(ev==='gold')spawnGolden();
   if(ev==='viral'){addBuff({id:'viral',label:'📈 VIRAL x4 demande',demand:4,dur:30});banner('PIC VIRAL !','#39d6ff');say('SYS',"Un influenceur parle de nous : demande x4 pendant 30s. Tes cœurs suivent ?");S.flags.viral=1;sfx('event')}
   if(ev==='heat'){addBuff({id:'heat',label:'🌡 CANICULE -40% refroid.',cool:.6,dur:40,bad:1});banner('CANICULE','#ff4d5e');say('MAYA',"Canicule ! Le refroidissement perd 40% pendant 40s. Baisse pas les bras.");sfx('bad')}

@@ -116,3 +116,4 @@
 #bPow{background:var(--gold)}
 #bBuf{background:var(--violet)}
 #gTemp .mark{left:80%}
+#sys.mo #gClock,#sys.mo #gTemp,#sys.mo #gPow,#sys.mo #gBuf{display:none}

@@ -10,7 +10,7 @@ const BOSS={
 };
 const bossKind=()=>S.v9&&S.v9.done.vidal&&!S.v9.done.fall&&S.chapter>=5&&Math.random()<.4?'eye':S.chapter<=3?'bot':S.chapter===4?'swarm':S.chapter===5?'shield':['bot','swarm','shield'][Math.floor(Math.random()*3)];
 const shielded=f=>f.kind==='shield'&&Math.floor(S.time/2.5)%2===1;
-const raidMult=()=>(S.qDone.krell?2:1)*(1+.3*tl('h3'));
+const raidMult=()=>(S.qDone.krell?2:1)*tmul('raid');
 function spawnFoe(x,y,t,v){const a=Math.atan2(t.y-y,t.x-x);foes.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,tx:t.x,ty:t.y,ph:rnd(0,7)})}
 function startRaid(boss){
   if(T.sp)return;
@@ -29,11 +29,11 @@ function tickRaid(dt){
   }
   for(let k=foes.length-1;k>=0;k--){const f=foes[k];f.x+=f.vx*dt;f.y+=f.vy*dt;
     if(Math.hypot(f.tx-f.x,f.ty-f.y)<28||(f.tx-f.x)*f.vx+(f.ty-f.y)*f.vy<=0){foes.splice(k,1); // reached or overshot (low fps)
-      r.leak+=f.boss?5:1;const v=f.boss?S.money*.1:Math.min(S.money*.02,Math.max(D.base*8,5));S.money-=v;
+      r.leak+=f.boss?5:1;const v=f.boss?S.money*.1:Math.min(S.money*.02,Math.max(D.base*8,5));S.money-=v;S.stat.raid.vol+=v;
       if(f.boss){note('☠',BOSS[f.kind].n+' a frappé : -10% d\'argent');banner(BOSS[f.kind].n+' A FRAPPÉ','#ff4d5e');say(raider(),raider()==='KRELL'?"Merci pour la donation. À la prochaine.":"Encaissé. Merci.")}
       floats.push({x:f.x,y:f.y-12,t:'-'+$f(v),life:1,c:'#ff4d5e',s:14});burst(f.x,f.y,14,'#ff4d5e');sfx('no');shake()}}
   if(S.time>=r.until&&!foes.length){
-    T.raid=null;const tot=r.kill+r.leak,p=tot?r.kill/tot:1;
+    T.raid=null;const tot=r.kill+r.leak,p=tot?r.kill/tot:1;S.stat.raid.n++;S.stat.raid.ok+=r.kill;S.stat.raid.ko+=r.leak;
     if(p>=.9){S.flags.raid=1;S.raidWins++;if(p>=1&&tot>0){S.v9.pr++;setTimeout(spawnCrate,1200);say('SYS','Raid parfait : une caisse de matériel tombe du ciel !')}addBuff({id:'def',label:'🛡 PARE-FEU x2',income:2,dur:20});banner('RAID REPOUSSÉ !','#3dffa0');confetti()}
     else banner('RAID TERMINÉ · '+Math.round(p*100)+'%','#ffae3d');
     say('SYS',`Raid terminé : ${r.kill} paquets détruits, ${r.leak} passés.`+(p>=.9?' Pare-feu humain : revenus x2 pendant 20s !':' Vise 90% pour un bonus.'));sfx('event');

@@ -16,13 +16,19 @@
 <link rel="stylesheet" href="css/fil-rouge.css">
 <link rel="stylesheet" href="css/monde.css">
 <link rel="stylesheet" href="css/quetes-equipe.css">
+<link rel="stylesheet" href="css/arbre-talents.css">
+<link rel="stylesheet" href="css/statistiques.css">
+<link rel="stylesheet" href="css/ecran-titre.css">
 </head>
 <body>
+<div id="titre" class="on"><canvas id="tiCv"></canvas>
+  <div class="ti-bas"><h1 class="ti-logo">FORGE</h1><div class="ti-sous">SILICON IDLE</div><div class="ti-zone" id="tiZone"><button id="tiGo">CLIQUE POUR COMMENCER</button></div></div>
+  <div class="ti-opt"><button class="hbtn" id="tiSon" title="Son" aria-label="Son">🔊</button><button class="hbtn" id="tiPlein" title="Plein écran" aria-label="Plein écran">⛶</button></div></div>
 <div id="app">
   <header>
     <div class="logo">FORGE<small>SILICON IDLE</small></div>
     <div title="Argent disponible et revenus par seconde"><div class="money" id="money">$0</div><div class="rate" id="rate">+$0/s</div></div>
-    <div id="rpg" class="rpg" title="Ton niveau. Clique pour ouvrir les talents."><b id="lvB">NV 1</b><div><i id="ttlB" class="ttl"></i><div class="xpb" id="xpBar"><i id="xpI"></i></div><small id="xpT">0 / 40 XP</small></div><span id="ptB" class="ptb" style="display:none"></span></div>
+    <div id="rpg" class="rpg" title="Ton niveau. Clique pour ouvrir l'arbre des talents (T)."><b id="lvB">NV 1</b><div><i id="ttlB" class="ttl"></i><div class="xpb" id="xpBar"><i id="xpI"></i></div><small id="xpT">0 / 40 XP</small></div><span id="ptB" class="ptb" style="display:none"></span></div>
     <div class="pill hide-m">FACTURATION <b id="pPrice">$0.10</b>/tok</div>
     <div class="pill" id="pWafer" style="display:none">◈ <b id="wafers">0</b> wafers</div>
     <div id="buffs"></div>
@@ -30,7 +36,7 @@
     <div id="chapter"></div>
     <button class="hbtn" id="bBell" title="Notifications (N)">🔔<span id="bellN" class="bell"></span></button>
     <button class="hbtn" id="bSound" title="Son">🔊</button>
-    <button class="hbtn" id="bStats" title="Stats">📊</button>
+    <button class="hbtn" id="bStats" title="Statistiques (S)">📊 STATS</button>
     <button class="hbtn" id="bMk" title="Marché de Lina (K)" style="display:none">🛒</button><button class="hbtn" id="bFull" title="Plein écran (F)">⛶</button><button class="hbtn" id="bSet" title="Options">⚙</button><span id="saveI" title="Partie sauvegardée">💾</span>
   </header>
 
@@ -73,6 +79,8 @@
     <div id="list"></div>
   </section>
 </div>
+<div id="arbre" role="dialog" aria-label="Arbre des talents"></div>
+<div id="stats" role="dialog" aria-label="Statistiques"></div>
 <div id="feed"></div>
 <div id="toast"></div>
 <div id="credits"></div>
@@ -91,6 +99,7 @@
 <script src="js/base/outils.js"></script>
 <script src="js/base/donnees.js"></script>
 <script src="js/base/etat.js"></script>
+<script src="js/jeu/compteurs.js"></script>
 <script src="js/base/economie.js"></script>
 <script src="js/base/clic.js"></script>
 <script src="js/jeu/bonus.js"></script>
@@ -118,7 +127,11 @@
 <script src="js/interface/graphiques.js"></script>
 <script src="js/interface/musique.js"></script>
 <script src="js/rendu/decors.js"></script>
+<script src="js/rendu/code-tape.js"></script>
+<script src="js/rendu/code-extraits.js"></script>
+<script src="js/rendu/moniteur.js"></script>
 <script src="js/jeu/epreuves-vip.js"></script>
+<script src="js/jeu/talents-arbre.js"></script>
 <script src="js/jeu/talents-niveaux.js"></script>
 <script src="js/jeu/ameliorations.js"></script>
 <script src="js/jeu/ameliorations-suite.js"></script>
@@ -134,6 +147,9 @@
 <script src="js/histoire/conversations.js"></script>
 <script src="js/histoire/quetes-moteur.js"></script>
 <script src="js/interface/onglet-histoire.js"></script>
+<script src="js/interface/arbre-talents.js"></script>
+<script src="js/interface/statistiques.js"></script>
+<script src="js/interface/ecran-titre.js"></script>
 <script src="js/demarrage.js"></script>
 </body>
 </html>

@@ -27,8 +27,6 @@
 .obj-r{font-size:9.5px;color:var(--dim);margin-top:4px}
 .tal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px}
 .tal-head b{font:700 20px var(--head);color:var(--gold)}.tal-head small{display:block;font-size:9.5px;color:var(--dim);max-width:200px}
-.tn.can circle:first-child{animation:pulse .7s infinite alternate}
-.tn.flash{animation:tnf .8s}@keyframes tnf{30%{transform:scale(1.4)}}
 .tcard.car:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(255,216,77,.25)}
 .tab{padding:10px 2px;font-size:9.5px;letter-spacing:.03em}
 @media (max-width:1000px){.rpg .xpb{width:70px}}

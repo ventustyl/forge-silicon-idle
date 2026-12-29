@@ -28,7 +28,7 @@ function guideTarget(){
 function renderShop(force){
   if(T.tab==='world'){renderWorld(force);return}if(T.tab==='story'){renderStory(force);return}
   const L=$('#list');
-  const sig=T.tab+S.chapter+'|'+S.cl.length+'|'+S.mode+'|'+(T.tab==='log'?S.log.length:'')+(T.tab==='ach'?achCount():'')+(T.tab==='codex'?S.v9.th.length+'/'+Object.keys(S.codex).length+JSON.stringify(S.aff)+S.njournal.length:'')+(T.tab==='rd'?JSON.stringify(S.res)+S.wafers+S.autoOn+S.syn+synGain()+waferGain():'')+(T.tab==='arc'?Object.keys(S.arc).length+'/'+Object.keys(S.arcRead).length:'')+(T.tab==='tal'?JSON.stringify(S.rpg.tal)+ptsFree()+S.rpg.lv+JSON.stringify(S.rpg.car):'');
+  const sig=T.tab+S.chapter+'|'+S.cl.length+'|'+S.mode+'|'+(T.tab==='log'?S.log.length:'')+(T.tab==='ach'?achCount():'')+(T.tab==='codex'?S.v9.th.length+'/'+Object.keys(S.codex).length+JSON.stringify(S.aff)+S.njournal.length:'')+(T.tab==='rd'?JSON.stringify(S.res)+S.wafers+S.autoOn+S.syn+synGain()+waferGain():'')+(T.tab==='arc'?Object.keys(S.arc).length+'/'+Object.keys(S.arcRead).length:'')+(T.tab==='tal'?JSON.stringify(S.rpg.tal)+ptsFree()+S.rpg.lv+JSON.stringify(S.rpg.car)+RINGS.map(r=>+r.ok()).join(''):'');
   if(force||sig!==lastSig){
     lastSig=sig;let h='';
     if(T.tab==='hw'){
@@ -75,7 +75,6 @@ function renderShop(force){
     L.innerHTML=h;
     if($('#bTape'))$('#bTape').onclick=tapeout;
     if($('#bAwake'))$('#bAwake').onclick=awaken;
-    if($('#talR'))$('#talR').onclick=talReset;
   }
   if(T.tab==='hw'){
     const base=steadyIncome(),rows=[],guide=guideTarget();let best=null;
@@ -98,7 +97,7 @@ function renderShop(force){
 }
 $('#list').addEventListener('click',e=>{
   const th9=e.target.closest('[data-th]');if(th9){replay(+th9.dataset.th);return}
-  const tg=e.target.closest('[data-tal]');if(tg){talBuy(tg.dataset.tal);return}
+  if(e.target.closest('[data-arbre]')){arbreOuvre();return}
   const tc=e.target.closest('[data-talc]');if(tc&&e.target.closest('.buy')){talBuy(tc.dataset.talc);return}
   const rj=e.target.closest('[data-rj]');if(rj){const el=$('#list').querySelector(`[data-r="${rj.dataset.rj}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');sfx('tick')}return}
   const ah=e.target.closest('.arc:not(.lock) .ah');if(ah){const a=ah.parentElement;a.classList.toggle('open');if(!S.arcRead[a.dataset.a]){S.arcRead[a.dataset.a]=1;const n=a.querySelector('.new');if(n)n.remove();lastSig=''}sfx('tick');return}
@@ -133,14 +132,15 @@ function renderHUD(){
   $('#tabRd').style.display=S.chapter>=4||S.waferLife?'':'none';
   $('#vClock').textContent=D.avgGhz.toFixed(2)+' GHz';
   $('#sClock').textContent=D.thr<1?'⚠ BRIDÉ à '+Math.round(D.thr*100)+'%':'moyenne effective';
+  const mo=!!moZone();$('#sys').classList.toggle('mo',mo); // le moniteur de la scène remplace ces quatre blocs
   $('#vTemp').textContent=Math.round(T.temp)+'°C';$('#bTemp').style.width=clamp(T.temp,0,100)+'%';
-  $('#gTemp').classList.toggle('hot',T.temp>82);$('#sTemp').textContent=D.zone?'🔥 ZONE CRITIQUE · vitesse +15%':T.temp>84?'⚠ RISQUE DE CŒURS GRILLÉS':'bridage à 80°C · zone critique 72-80°C';
+  $('#gTemp').classList.toggle('hot',T.temp>82);$('#sTemp').textContent=D.zone?'🔥 ZONE CRITIQUE · vitesse x'+zoneF():T.temp>84?'⚠ RISQUE DE CŒURS GRILLÉS':'bridage à 80°C · zone critique 72-80°C';
   $('#vPow').textContent=fmt(Math.min(D.draw,D.psuCap))+' W';$('#bPow').style.width=clamp(D.draw/D.psuCap*100,0,100)+'%';
   $('#sPow').textContent=(D.brown<1?'⚠ BROWNOUT · ':'')+'sur '+fmt(D.psuCap)+' W';$('#gPow').classList.toggle('hot',D.brown<1);
   $('#vBuf').textContent=fmt(T.queue);$('#bBuf').style.width=clamp(T.queue/D.buffer*100,0,100)+'%';
   $('#sBuf').textContent=(T.dropping>0?'⚠ DÉBORDE · ':'')+'max '+fmt(D.buffer)+' tok';$('#gBuf').classList.toggle('hot',T.dropping>0);
   const bott=D.inRate>D.cap*1.02?'<span style="color:var(--orange)">CAPACITÉ</span> → cœurs/horloge':'<span style="color:var(--cyan)">DEMANDE</span> → uplink/tokenizer';
-  $('#bottleneck').innerHTML=`<span class="k">Demande</span> ${fmt(D.inRate)} tok/s<br><span class="k">Capacité</span> ${fmt(D.cap)} tok/s<br><span class="k">Charge</span> ${Math.round(T.util*100)}%<br><span class="k">Goulot</span> ${bott}`+(D.syn.length?'<br><span class="k">Synergies</span> '+D.syn.map(s=>`<b title="${s.d}" style="color:var(--gold)">${s.n}</b>`).join(', '):'');
+  $('#bottleneck').innerHTML=`<span class="k">Demande</span> ${fmt(D.inRate)} tok/s<br><span class="k">Capacité</span> ${fmt(D.cap)} tok/s<br>${mo?'':`<span class="k">Charge</span> ${Math.round(T.util*100)}%<br>`}<span class="k">Goulot</span> ${bott}`+(D.syn.length?'<br><span class="k">Synergies</span> '+D.syn.map(s=>`<b title="${s.d}" style="color:var(--gold)">${s.n}</b>`).join(', '):'');
   renderBuffs();renderSkills();renderMissions();renderRpg();renderCho();renderV8();ambTick();
   const st=$('#stage');st.classList.toggle('frenzy',buff('income')>1);st.classList.toggle('od',buff('clock')>1);
 }

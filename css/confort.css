@@ -24,6 +24,5 @@ body.lowfx #ticker span{animation:none;padding-left:10px}
 .crR{animation:crRev .5s 1s both}.crR b{display:block;font:700 18px var(--head);letter-spacing:.2em;color:var(--c,var(--gold));margin-bottom:6px}
 @keyframes crRev{from{opacity:0;translate:0 10px}}
 .env{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.env .tcard{text-align:center;padding:18px 6px}.env .tcard:hover{transform:translateY(-4px) rotate(-2deg);border-color:var(--gold)}
-.v8h{font-size:10px;letter-spacing:.15em;color:var(--dim);margin:10px 0 4px;text-align:left;font-weight:600}
 body.lowfx .card.new::before,body.lowfx .crateB{animation:none}
 #lvB{white-space:nowrap}

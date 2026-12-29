@@ -1,11 +1,12 @@
 /* jeu/bonus.js — événements, compétences, orbes */
 'use strict';
 /* ================= EVENTS ================= */
-function addBuff(b){T.buffs=T.buffs.filter(x=>x.id!==b.id);T.buffs.push({...b,until:S.time+b.dur});renderBuffs()}
+function addBuff(b){if(tl('v12')&&!b.bad&&!/^sp/.test(b.id))b={...b,dur:b.dur*1.5}; // Bonne étoile (les épreuves gardent leur durée)
+  if(!b.bad)S.stat.bonN++;T.buffs=T.buffs.filter(x=>x.id!==b.id);T.buffs.push({...b,until:S.time+b.dur});renderBuffs()}
 
 /* ---- skills ---- */
 const SK=[
- {id:'od',key:'1',ic:'⚡',c:'#ffae3d',name:'OVERDRIVE',d:'Vitesse x2.5 pendant 12s, mais chauffe énormément',ch:0,cd:60,act(){addBuff({id:'od',label:'⚡ OVERDRIVE',clock:2.5,heat:2.2*(tl('i6')?.75:1),dur:12+4*tl('i6')});banner('OVERDRIVE','#ffae3d');S.flags.od=1}},
+ {id:'od',key:'1',ic:'⚡',c:'#ffae3d',name:'OVERDRIVE',d:'Vitesse x2.5 pendant 12s, mais chauffe énormément',ch:0,cd:60,act(){addBuff({id:'od',label:'⚡ OVERDRIVE',clock:2.5,heat:2.2*(tl('i6')?.75:1),dur:12+tadd('od')});banner('OVERDRIVE','#ffae3d');S.flags.od=1}},
  {id:'cryo',key:'2',ic:'❄',c:'#39d6ff',name:'PURGE CRYO',d:'Température à 10°C et refroidissement x3 pendant 15s',ch:1,cd:75,act(){T.temp=10;addBuff({id:'cryo',label:'❄ CRYO',cool:3,dur:15});banner('PURGE CRYO','#39d6ff');for(let i=0;i<60;i++)sparks.push({x:rnd(0,W),y:rnd(0,H*.6),vx:rnd(-30,30),vy:rnd(-60,20),life:rnd(.6,1.4),c:'#bff4ff'})}},
  {id:'ad',key:'3',ic:'📣',c:'#b48cff',name:'CAMPAGNE PUB',d:'Demande x3 pendant 20s',ch:2,cd:90,act(){addBuff({id:'ad',label:'📣 CAMPAGNE',demand:3,dur:20});banner('CAMPAGNE PUB','#b48cff')}},
  {id:'turbo',key:'4',ic:'👆',c:'#ff4d9e',name:'HYPERCLIC',d:'Clics x5 et critiques x3 pendant 10s',ch:3,cd:80,act(){addBuff({id:'turbo',label:'👆 HYPERCLIC',click:5,crit:3,dur:10});banner('HYPERCLIC','#ff4d9e');S.flags.turbo=1}},
@@ -31,13 +32,13 @@ function spawnOrb(lifeMs){
     const b=st.getBoundingClientRect();burst(e.clientX-b.left,e.clientY-b.top,36,o.c);rings.push({x:e.clientX-b.left,y:e.clientY-b.top,r:6,life:1,c:'255,255,255'})});
   if(!S.flags.t_orb){S.flags.t_orb=1;say('MAYA',"Un BONUS flottant ! 💎 Attrape-le avant qu'il disparaisse : argent, tempête de clics, givre, chance…")}
 }
-function tickOrbs(){if(S.life>=15&&S.time>=T.nextOrb){T.nextOrb=S.time+rnd(25,50)/(1+.25*R('magnet'))/(S.syn>=2?2:1);spawnOrb()}}
+function tickOrbs(){if(S.life>=15&&S.time>=T.nextOrb){T.nextOrb=S.time+rnd(25,50)/(1+.25*R('magnet'))/(S.syn>=2?2:1)/tmul('orb');spawnOrb()}}
 function cheapest(){let best=null;for(const [u,i] of hwItems()){if(S.chapter<u.ch||upLvl(u,i)>=(u.max??1e9))continue;const c=upCost(u,i,upLvl(u,i));if(!best||c<best[2])best=[u,i,c]}return best}
 function useSkill(s){
   if(S.chapter<s.ch)return;
   if(S.chal==='zen'){sfx('no');floats.push({x:W/2,y:H*.4,t:'DÉFI ZEN : PAS DE COMPÉTENCES',life:1.2,c:'#ff4d5e',s:13});return}
   if((T.cd[s.id]||0)>S.time){sfx('no');return}
-  T.cd[s.id]=S.time+skCd(s);skUse(s);s.act();const b=T.buffs.find(x=>x.id===s.id);if(b)b.until+=3*R('skdur');sfx('event');shake();
+  T.cd[s.id]=S.time+skCd(s);skUse(s);s.act();const b=T.buffs.find(x=>x.id===s.id);if(b)b.until+=3*R('skdur')+tadd('skd');sfx('event');shake();
 }
 let skSig='';
 function renderSkills(){

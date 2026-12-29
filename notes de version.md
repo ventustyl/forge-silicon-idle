@@ -2,6 +2,37 @@
 
 La version la plus récente est en haut. La numérotation repart de la V1 avec le jeu en fichiers séparés.
 
+## V8 — 29 décembre 2026
+
+- Horloge, température, alimentation et mémoire tampon ne s'affichent plus qu'une fois, dans le moniteur, avec leurs limites, leurs alertes et leurs explications au survol.
+
+## V7 — 29 décembre 2026
+
+- Côté droit de la scène : un moniteur animé (température, charge, watts, tampon, revenus en direct) remplace la barre HEAT, et les turbines sont plus grandes, avec un flux d'air qui suit la chaleur.
+
+## V6 — 29 décembre 2026
+
+- Le faux éditeur passe de 12 à 40 extraits de code, dans une trentaine de langages, et ne se répète plus avant de les avoir tous montrés.
+
+## V5 — 29 décembre 2026
+
+- Scène principale : la fenêtre, la lampe et l'indicateur ESPACE laissent place à un éditeur où du code s'écrit tout seul. Il tape plus vite quand tu cliques.
+
+## V4 — 29 décembre 2026
+
+- Nouvelle rubrique STATISTIQUES plein écran (bouton 📊 STATS ou touche S) : 10 pages, de l'argent aux habitudes de jeu.
+- De nouveaux compteurs démarrent avec cette version ; ta sauvegarde est conservée.
+
+## V3 — 29 décembre 2026
+
+- Nouvel arbre des talents plein écran (touche T) : 88 talents, 4 branches, 4 anneaux ouverts par le tape-out puis l'Éveil, talents sans fin.
+- Les tape-outs et les Éveils donnent aussi des points ; les niveaux montent plus régulièrement après le 20.
+- Tes talents déjà appris sont conservés.
+
+## V2 — 29 décembre 2026
+
+- Nouvel écran titre animé : « Clique pour commencer », ou « Continuer » / « Nouvelle partie » si une partie existe.
+
 ## V1 — 29 décembre 2026
 
 **Le contenu et l'équilibrage du jeu ne changent pas**, et les sauvegardes existantes restent valables.

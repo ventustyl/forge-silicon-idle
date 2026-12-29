@@ -35,7 +35,7 @@ function v9Cmd(cmd,arg){
   return false}
 /* ---- options : vitesse du texte, fil discret, sauvegarde de secours ---- */
 const TSN=['LENTE','NORMALE','RAPIDE','INSTANTANÉE'];
-setInterval(()=>{try{localStorage.setItem(KEY+'_bak',JSON.stringify(S));localStorage.setItem(KEY+'_bakT',String(Date.now()))}catch(e){}},300000);
+setInterval(()=>{if(T.titre)return;try{localStorage.setItem(KEY+'_bak',JSON.stringify(S));localStorage.setItem(KEY+'_bakT',String(Date.now()))}catch(e){}},300000);
 function v9Opts(){let t=0;try{t=+localStorage.getItem(KEY+'_bakT')||0}catch(e){}return`<div class="row" style="margin-bottom:14px"><button class="bigbtn n" id="oTs">TEXTE DES SCÈNES : ${TSN[S.v9.ts]}</button><button class="bigbtn n" id="oQuiet">FIL DISCRET : ${S.v9.quiet?'OUI':'NON'}</button><button class="bigbtn n" id="oBak" ${t?'':'disabled'}>↺ SECOURS${t?' (il y a '+dur((Date.now()-t)/1000)+')':''}</button></div>`}
 function v9OptsBind(){$('#oTs').onclick=()=>{S.v9.ts=(S.v9.ts+1)%4;$('#oTs').textContent='TEXTE DES SCÈNES : '+TSN[S.v9.ts]};$('#oQuiet').onclick=()=>{S.v9.quiet=S.v9.quiet?0:1;$('#oQuiet').textContent='FIL DISCRET : '+(S.v9.quiet?'OUI':'NON')};
   $('#oBak').onclick=()=>{if(!$('#oBak').dataset.c){$('#oBak').dataset.c=1;$('#oBak').textContent='SÛR ? RECLIQUE';return}try{const o=JSON.parse(localStorage.getItem(KEY+'_bak'));if(o){S=Object.assign(fresh(),o);localStorage.setItem(KEY,JSON.stringify(S));location.reload()}}catch(e){}}}

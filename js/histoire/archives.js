@@ -49,7 +49,7 @@ function arcList(){
 /* ---- memory fragments: glitches to catch on the stage ---- */
 function tickFrag(){
   if(S.chapter<1||T.raid)return;if(T.nextFrag===undefined)T.nextFrag=S.time+40;
-  if(S.time<T.nextFrag||SC||document.hidden)return;T.nextFrag=S.time+rnd(80,150)/(1+.3*R('radar'))/(1+.4*tl('h5'))/(car(15)==='b'?1.5:1)/(S.qDone.echoq?1.3:1);spawnFrag();
+  if(S.time<T.nextFrag||SC||document.hidden)return;T.nextFrag=S.time+rnd(80,150)/(1+.3*R('radar'))/tmul('frag')/(car(15)==='b'?1.5:1)/(S.qDone.echoq?1.3:1);spawnFrag();
 }
 function spawnFrag(){
   const st=$('#stage'),el=document.createElement('div');el.className='frag';el.textContent='▒▓░'[Math.floor(Math.random()*3)];

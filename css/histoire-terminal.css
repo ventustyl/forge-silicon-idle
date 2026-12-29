@@ -91,7 +91,5 @@ body.lowfx .frag{animation:none}
 /* options */
 .vol{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:11px;text-align:left;margin-bottom:6px}
 .vol input{accent-color:var(--green);width:100%}
-.coll{display:grid;grid-template-columns:90px 1fr 50px;gap:8px;align-items:center;font-size:11px;text-align:left;padding:3px 0}
-.coll .bar{margin:0}
 .epi{text-align:left;font-size:11.5px;line-height:1.55;color:#a9bfc3;margin:0 0 12px;padding:8px 10px;border-left:2px solid var(--line);background:#0a1114;border-radius:0 8px 8px 0}
 .epi b{font-size:10px;letter-spacing:.12em}

@@ -48,6 +48,6 @@ function burnCores(n){
 }
 function tickBurn(dt){
   if(S.chapter>=1&&T.temp>(tl('i4')?90:84)&&T.bugs.length<5&&Math.random()<dt*.04)burnCores(1);
-  if(R('robot')&&T.bugs.some(b=>b.burn)){T.robot=(T.robot||0)+dt;if(T.robot>=25/R('robot')){T.robot=0;const n=T.bugs.findIndex(b=>b.burn);T.bugs.splice(n,1);S.repairs++;floats.push({x:W/2,y:H*.5,t:'🦾 RÉPARÉ',life:1,c:'#39d6ff',s:14})}}
+  const rb=R('robot')+tadd('rep')*25/60;if(rb&&T.bugs.some(b=>b.burn)){T.robot=(T.robot||0)+dt;if(T.robot>=25/rb){T.robot=0;const n=T.bugs.findIndex(b=>b.burn);T.bugs.splice(n,1);S.repairs++;floats.push({x:W/2,y:H*.5,t:'🦾 RÉPARÉ',life:1,c:'#39d6ff',s:14})}}
 }
 

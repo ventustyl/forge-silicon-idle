@@ -103,7 +103,7 @@ function tickVip(dt){
   if(!T.vip&&S.time>=T.nextVip&&L.users){T.nextVip=S.time+rnd(30,60)/(1+.3*tl('n3'));const q=VIPQ[Math.floor(Math.random()*VIPQ.length)];T.vip={x:L.users.x+rnd(-.35,.35)*L.users.w,y:L.users.y-12,t:0,q,x0:0,y0:0};T.vip.x0=T.vip.x;T.vip.y0=T.vip.y;sfx('gold')}
   const v=T.vip;if(!v)return;v.t+=dt/7;const tx=L.tok.x,ty=L.tok.y;v.x=v.x0+(tx-v.x0)*v.t+Math.sin(v.t*12)*22;v.y=v.y0+(ty-v.y0)*v.t;if(v.t>=1)T.vip=null;
 }
-function hitVip(x,y){const v=T.vip;if(!v||Math.hypot(v.x-x,v.y-y)>28)return false;T.vip=null;S.vipN=(S.vipN||0)+1;const g=Math.max(D.base*25,D.click*8,8)*(1+.5*tl('n3'))*(car(15)==='a'?2:1);earn(g);
+function hitVip(x,y){const v=T.vip;if(!v||Math.hypot(v.x-x,v.y-y)>28)return false;T.vip=null;S.vipN=(S.vipN||0)+1;const g=Math.max(D.base*25,D.click*8,8)*(car(15)==='a'?2:1)*tmul('vip');earn(g);
   floats.push({x,y:y-18,t:'📨 VIP +'+$f(g),life:1.2,c:'#ffd84d',s:15});burst(x,y,24,'#ffd84d');sfx('event');say('SYS',`📨 Requête VIP de <b>${v.q[0]}</b> : ${v.q[1]}`);
   if(!S.flags.t_vip){S.flags.t_vip=1;say('MAYA',"Les requêtes VIP ◆ traversent le circuit de temps en temps. Attrape-les : elles paient bien… et elles sont souvent drôles.")}return true}
 function drawVip(now){const v=T.vip;if(!v)return;cx.save();cx.translate(v.x,v.y);const p=1+.12*Math.sin(now/120);cx.scale(p,p);cx.shadowColor='#ffd84d';cx.shadowBlur=20;

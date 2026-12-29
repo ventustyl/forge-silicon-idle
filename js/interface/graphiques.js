@@ -15,12 +15,7 @@ function rdTree(){
   return`<svg class="rdt" viewBox="0 0 ${Wd} ${Hh}" style="aspect-ratio:${Wd}/${Hh}">${g}</svg>`;
 }
 
-/* ---- stats: collection bars, income sources donut, story timeline ---- */
-function collection(){
-  const rows=[['Succès',achCount(),ACH.length,'#ffd84d'],['Codex',Object.keys(S.codex).length,CODEX.length,'#39d6ff'],['Archives',Object.keys(S.arc).length,ARCH.length,'#b48cff'],['Fins',Object.keys(S.ends).length,Object.keys(ENDS).length,'#ff4d9e'],
-    ['Défis',Object.keys(S.chalDone).filter(k=>k).length,Object.keys(CHAL).length-1,'#ff4d5e'],['Mini-jeux',Object.keys(S.mini).length,3,'#3dffa0'],['Scènes',Object.keys(S.beats).length,BEATS.length,'#ffae3d'],['Épreuves',Object.keys(S.sp).length,Object.keys(SPD).length,'#39d6ff'],['Objectifs',Object.keys(S.rpg.cho).length,CHO.length*4,'#3dffa0'],['Talents',ptsSpent(),TAL.reduce((a,t)=>a+t.max*talCost(t),0),'#ffd84d'],['Défis du jour',Math.min(S.v8.dqN,30),30,'#ffd84d'],['Rareté des puces',new Set(S.v8.chips.map(c=>c.r)).size,5,'#b48cff'],['Pixel ♥',Math.min(S.v8.cat,10),10,'#ff8c3d']];
-  return rows.map(([n,a,b,c])=>`<div class="coll"><span>${n}</span><div class="bar"><i style="width:${b?a/b*100:0}%;background:${c}"></i></div><span>${a}/${b}</span></div>`).join('');
-}
+/* ---- stats: income sources donut, story timeline ---- */
 function cvPrep(id){const c=$('#'+id);if(!c)return null;const w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);g.font='10px JetBrains Mono';return{g,w,h}}
 function drawDonut(id){
   const P=cvPrep(id);if(!P)return;const {g,w,h}=P,pipe=Math.max(0,S.src.pipe),click=Math.max(0,S.src.click),bonus=Math.max(0,S.run-pipe-click),tot=pipe+click+bonus;
@@ -28,7 +23,7 @@ function drawDonut(id){
   const seg=[['Production automatique',pipe,'#39d6ff'],['Clics',click,'#3dffa0'],['Bonus, contrats, événements',bonus,'#ffd84d']],cx0=h/2+6,cy0=h/2,R0=h/2-10;let a=-Math.PI/2;
   for(const [,v,c] of seg){if(v<=0)continue;const da=v/tot*Math.PI*2;g.beginPath();g.arc(cx0,cy0,R0,a,a+da);g.arc(cx0,cy0,R0*.58,a+da,a,true);g.closePath();g.fillStyle=c;g.fill();a+=da}
   g.fillStyle='#cfe3e6';g.textAlign='center';g.font='800 11px JetBrains Mono';g.fillText($f(S.run),cx0,cy0+4);
-  g.textAlign='left';seg.forEach(([n,v,c],i)=>{const y=cy0-22+i*22,x=cx0+R0+18;g.fillStyle=c;g.fillRect(x,y-8,10,10);g.fillStyle='#cfe3e6';g.font='10px JetBrains Mono';g.fillText(n,x+16,y);g.fillStyle='#4b5d64';g.fillText(Math.round(v/tot*100)+'% · '+$f(v),x+16,y+11)});
+  g.textAlign='left';seg.forEach(([n,v,c],i)=>{const y=cy0-34+i*34,x=cx0+R0+18;g.fillStyle=c;g.fillRect(x,y-8,10,10);g.fillStyle='#cfe3e6';g.font='10px JetBrains Mono';g.fillText(n,x+16,y);g.fillStyle='#8ea5aa';g.fillText(Math.round(v/tot*100)+'% · '+$f(v),x+16,y+13)});
 }
 function drawStory(id){
   const P=cvPrep(id);if(!P)return;const {g,w}=P,ds=CH.map((c,i)=>{if(S.chT[i]===undefined||i>S.chapter)return null;let e=S.time;for(let j=i+1;j<=S.chapter;j++)if(S.chT[j]!==undefined){e=S.chT[j];break}return Math.max(0,e-S.chT[i])}),mx=Math.max(1,...ds.filter(x=>x!==null));

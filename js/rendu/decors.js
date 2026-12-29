@@ -4,16 +4,9 @@
 function drawDecor(dt,now){
   const loc=locOf();if(T.loc!==loc){T.loc=loc;T.locA=0}T.locA=Math.min(1,(T.locA||0)+dt*.5);
   cx.save();cx.globalAlpha=T.locA;const lf=S.lowfx;
-  if(loc===0){ // garage: bricks, window with moon, swinging lamp, shelves
+  if(loc===0){ // garage: bricks, shelves
     cx.strokeStyle='rgba(255,174,61,.035)';cx.lineWidth=1;cx.beginPath();
     for(let y=0,r=0;y<H*.66;y+=16,r++){cx.moveTo(0,y);cx.lineTo(W,y);for(let x=r%2?0:20;x<W;x+=40){cx.moveTo(x,y);cx.lineTo(x,y+16)}}cx.stroke();
-    if(W>=620){const wx=W*.74,wy=10,ww=78,wh=50;const g=cx.createLinearGradient(0,wy,0,wy+wh);g.addColorStop(0,'#0c2236');g.addColorStop(1,'#050d16');cx.fillStyle=g;cx.fillRect(wx,wy,ww,wh);
-      cx.fillStyle='rgba(225,238,255,.55)';cx.beginPath();cx.arc(wx+ww*.7,wy+16,7,0,7);cx.fill();cx.fillStyle='#0c2236';cx.beginPath();cx.arc(wx+ww*.7+3,wy+14,6,0,7);cx.fill();
-      cx.fillStyle='rgba(255,255,255,.5)';[[.15,.3],[.35,.6],[.5,.2],[.25,.8]].forEach(([a,b])=>cx.fillRect(wx+ww*a,wy+wh*b,1,1));
-      cx.strokeStyle='rgba(255,174,61,.25)';cx.lineWidth=2;cx.strokeRect(wx,wy,ww,wh);cx.beginPath();cx.moveTo(wx+ww/2,wy);cx.lineTo(wx+ww/2,wy+wh);cx.moveTo(wx,wy+wh/2);cx.lineTo(wx+ww,wy+wh/2);cx.stroke()}
-    const lx=W*.2+(lf?0:Math.sin(now/1700)*10),ly=58;cx.strokeStyle='rgba(200,180,150,.25)';cx.lineWidth=1;cx.beginPath();cx.moveTo(W*.2,0);cx.lineTo(lx,ly-6);cx.stroke();
-    const lg=cx.createRadialGradient(lx,ly,2,lx,ly+H*.25,H*.6);lg.addColorStop(0,'rgba(255,200,120,.16)');lg.addColorStop(1,'rgba(255,200,120,0)');cx.fillStyle=lg;cx.fillRect(0,0,W,H);
-    cx.fillStyle='rgba(255,210,140,.8)';cx.beginPath();cx.arc(lx,ly,3.5,0,7);cx.fill();cx.fillStyle='rgba(120,100,80,.6)';cx.fillRect(lx-6,ly-9,12,5);
     if(W>=700){const sy=H*.64;cx.strokeStyle='rgba(255,174,61,.12)';cx.lineWidth=2;cx.beginPath();cx.moveTo(10,sy);cx.lineTo(120,sy);cx.moveTo(10,sy+38);cx.lineTo(120,sy+38);cx.stroke();
       cx.strokeStyle='rgba(255,174,61,.09)';cx.lineWidth=1;cx.strokeRect(16,sy-22,30,22);cx.strokeRect(52,sy-14,40,14);cx.strokeRect(20,sy+38-18,44,18);
       cx.font='600 7px JetBrains Mono';cx.fillStyle='rgba(255,174,61,.18)';cx.textAlign='left';cx.fillText('PIZZA',56,sy-4);cx.fillText('FLIPPER',23,sy+33)}

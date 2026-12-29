@@ -27,12 +27,12 @@ function shortcut(e){
   if(k==='n'){$('#bBell').click();return true}
   if(k==='p'){togglePause();return true}
   if(k==='f'){toggleFull();return true}
-  if(k==='t'){document.querySelector('.tab[data-t=tal]').click();return true}
+  if(k==='t'){arbreOuvre();return true}
   if(k==='j'){document.querySelector('.tab[data-t=log]').click();return true}
   if(k==='k'){openMarket();return true}
   if(k==='c'&&T.offers){pickOffer(1);return true}
   if(k==='v'){if(S.v9.th.length)replay(S.v9.th.length-1);return true}
-  if(k==='h'||k==='?'){modal(`<h2>⌨ RACCOURCIS</h2><div class="stats">ESPACE<span>cliquer sur la puce</span><br>1 · 2 · 3 · 4<span>compétences</span><br>B<span>acheter le meilleur achat</span><br>M<span>mode d'achat x1 / x10 / MAX</span><br>TAB / MAJ+TAB<span>onglet suivant / précédent</span><br>S<span>statistiques</span><br>O<span>options</span><br>N<span>notifications</span><br>ÉCHAP<span>fermer / passer</span><br>1 à 6<span>compétences (selon le chapitre)</span><br>P<span>pause</span><br>F<span>plein écran</span><br>T · J<span>talents · journal</span><br>K<span>marché de Lina</span><br>C<span>accepter le contrat NORMAL</span><br>V<span>revoir la dernière scène</span><br>Maintenir le clic<span>décharge</span><br>H<span>cette aide</span></div><div class="row" style="margin-top:12px"><button class="bigbtn n" onclick="closeModal()">FERMER</button></div>`);return true}
+  if(k==='h'||k==='?'){modal(`<h2>⌨ RACCOURCIS</h2><div class="stats">ESPACE<span>cliquer sur la puce</span><br>1 · 2 · 3 · 4<span>compétences</span><br>B<span>acheter le meilleur achat</span><br>M<span>mode d'achat x1 / x10 / MAX</span><br>TAB / MAJ+TAB<span>onglet suivant / précédent</span><br>S<span>statistiques</span><br>O<span>options</span><br>N<span>notifications</span><br>ÉCHAP<span>fermer / passer</span><br>1 à 6<span>compétences (selon le chapitre)</span><br>P<span>pause</span><br>F<span>plein écran</span><br>T · J<span>arbre des talents · journal</span><br>K<span>marché de Lina</span><br>C<span>accepter le contrat NORMAL</span><br>V<span>revoir la dernière scène</span><br>Maintenir le clic<span>décharge</span><br>H<span>cette aide</span></div><div class="row" style="margin-top:12px"><button class="bigbtn n" onclick="closeModal()">FERMER</button></div>`);return true}
   return false;
 }
 
@@ -44,7 +44,7 @@ function applyA11y(){document.body.classList.toggle('cb',!!S.cb);document.docume
 const BUFF_TXT={income:'revenus',demand:'demande',click:'clics',cool:'refroidissement',heat:'chaleur',crit:'chance de critique',clock:'vitesse',storm:'clics auto/s'};
 const buffDesc=b=>Object.keys(BUFF_TXT).filter(k=>b[k]!==undefined).map(k=>BUFF_TXT[k]+(k==='storm'?' '+b[k]:' x'+b[k])).join(' · ');
 
-const fanPos=()=>W<600?[[W-24,H*.73],[W-60,H*.73]]:[[W-28,H-70],[W-66,H-70]];
+const fanR=()=>W<760?17:27,fanPos=()=>W<600?[[W-24,H*.73],[W-60,H*.73]]:W<760?[[W-28,H-70],[W-66,H-70]]:[[W-41,H-62],[W-101,H-62]];
 /* ---- #9 hidden-achievement trackers & #2 zone timer (called every second) ---- */
 function tickSecrets(){
   const h=new Date().getHours();if(h>=2&&h<5)S.flags.night=1;

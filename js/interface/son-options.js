@@ -1,4 +1,4 @@
-/* interface/son-options.js — son, statistiques, graphiques, options */
+/* interface/son-options.js — son, graphiques, options (statistiques : statistiques.js) */
 'use strict';
 /* ================= SOUND ================= */
 let AC=null;
@@ -31,18 +31,6 @@ function ambTick(){
   musTick();
 }
 $('#bSound').onclick=()=>{S.sound=!S.sound;$('#bSound').textContent=S.sound?'🔊':'🔇';applyVol()};$('#bSound').textContent=S.sound?'🔊':'🔇';
-$('#bStats').onclick=()=>{const h=Math.floor(S.time/3600),m=Math.floor(S.time%3600/60);modal(`<h2 style="color:var(--green)">📊 STATISTIQUES</h2><div class="stats">
-Gagné ce run<span>${$f(S.run)}</span><br>Gagné au total<span>${$f(S.life)}</span><br>Tokens traités<span>${fmt(S.tokens)}</span><br>Clics<span>${fmt(S.clicks)}</span><br>
-Paquets dorés<span>${S.golden}</span><br>Tape-outs<span>${S.tapeouts}</span><br>Wafers à vie<span>${S.waferLife}</span><br>Multiplicateur global<span>x${(D.mult/buff('income')).toFixed(2)}</span><br>
-Succès<span>${achCount()}/${ACH.length}</span><br>Missions<span>${S.missDone}</span><br>Synapses<span>${S.syn} ✦</span><br>Temps de jeu<span>${h}h ${m}m</span></div>
-${v8Stats()}
-<div class="chart"><h5>REVENUS $/S · 10 DERNIÈRES MINUTES</h5><canvas id="ch1"></canvas><div class="tip"></div></div>
-<div class="chart"><h5>REVENUS $/S · CE RUN (ÉCHELLE LOG)</h5><canvas id="ch2"></canvas><div class="tip"></div></div>
-<div class="chart"><h5>D'OÙ VIENT L'ARGENT · CE RUN</h5><canvas id="ch3" style="height:130px"></canvas></div>
-<div class="chart"><h5>TON HISTOIRE · TEMPS DE JEU PAR CHAPITRE</h5><canvas id="ch4" style="height:${24+CH.length*16}px"></canvas></div>
-<h5 style="font-size:10px;letter-spacing:.15em;color:var(--dim);margin:4px 0 6px;text-align:left">COLLECTION</h5>${collection()}
-<div class="row" style="margin-top:12px"><button class="bigbtn n" onclick="closeModal()">FERMER</button></div>`);
- requestAnimationFrame(()=>{drawChart('ch1',T.hist.slice(),1,false);drawChart('ch2',S.rh.p.slice(),S.rh.s,true);drawDonut('ch3');drawStory('ch4')})};
 // single-series line chart with crosshair + tooltip (hover index `hi`, -1 = none)
 function drawChart(id,pts,step,log,hi=-1){
   const c=$('#'+id);if(!c)return;const tip=c.parentElement.querySelector('.tip');

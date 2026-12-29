@@ -31,7 +31,7 @@ function chgEnd(){const c=T.chg;T.chg=null;if(!c||T.paused)return;const h=(perfo
 ['pointerup','pointercancel','pointerleave'].forEach(n=>$('#stage').addEventListener(n,chgEnd));
 /* ---- dessin : ciel, éclairs de synergie, combo géant, chat, fuites, mise à jour, charge, traînée ---- */
 function v8Sky(){const h=new Date().getHours(),c=h>=21||h<6?'rgba(25,35,90,.16)':h>=18?'rgba(255,120,40,.06)':h<8?'rgba(255,200,120,.05)':'';if(!c)return;cx.fillStyle=c;cx.fillRect(0,0,W,H);
-  if(h>=21||h<6){cx.font='18px sans-serif';cx.textAlign='center';cx.globalAlpha=.6;cx.fillText('🌙',W-40,34);cx.globalAlpha=1}}
+  if((h>=21||h<6)&&!moZone()){cx.font='18px sans-serif';cx.textAlign='center';cx.globalAlpha=.6;cx.fillText('🌙',W-40,34);cx.globalAlpha=1}}
 function drawV8(dt,now){
   if(D.syn&&D.syn.length&&L.dies&&S.cl.length>1&&!S.lowfx&&Math.random()<.6){cx.strokeStyle=`rgba(255,216,77,${rnd(.15,.45)})`;cx.lineWidth=1.5;cx.beginPath();
     for(let i=0;i+1<S.cl.length&&L.dies[i+1];i++){const a=L.dies[i],b=L.dies[i+1],ax=a.x+a.s/2,ay=a.y+a.s/2,bx=b.x+b.s/2,by=b.y+b.s/2;cx.moveTo(ax,ay);for(let k=1;k<6;k++)cx.lineTo(ax+(bx-ax)*k/6+rnd(-6,6),ay+(by-ay)*k/6+rnd(-6,6));cx.lineTo(bx,by)}cx.stroke()}

@@ -52,7 +52,7 @@ function miniOffer(k){
   <div class="row"><button class="bigbtn g" id="mgGo">JOUER</button><button class="bigbtn n" id="mgNo">PLUS TARD</button></div>`);sfx('event');
   $('#mgGo').onclick=()=>miniStart(k);$('#mgNo').onclick=()=>closeModal();
 }
-const miniCash=r=>Math.max(D.base*150,D.click*40,50)*r*(1+.25*R('decrypt'))*(car(15)==='b'?1.3:1);
+const miniCash=r=>Math.max(D.base*150,D.click*40,50)*r*(1+.25*R('decrypt'))*(car(15)==='b'?1.3:1)*tmul('mini');
 function beep(f,d=.12,type='triangle',v=.07){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bus().s);o.start(t);o.stop(t+d+.02)}
 function miniStart(k){
   const m=MINI[k],tok={};MG={k,tok,score:0};

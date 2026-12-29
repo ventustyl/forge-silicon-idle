@@ -35,8 +35,8 @@ function draw(dt,now){
   if(S.chapter>=5){cx.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<60;i++){const x=(i*137.5+now/200*(1+i%3))%W,y=(i*91.3)%H;cx.fillRect(x,y,1,1)}}
   // vignette
   {const g=cx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.45,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
-  // heat exhaust vent (right edge)
-  if(W>=560){const vx=W-34,vy=78,vh=H*.56-78,hot=clamp((T.temp-22)/70,0,1);
+  // heat exhaust vent (right edge), quand le moniteur n'a pas la place
+  if(W>=560&&!moZone()){const vx=W-34,vy=78,vh=H*.56-78,hot=clamp((T.temp-22)/70,0,1);
     rr(vx,vy,24,vh,6);cx.fillStyle='#070c0e';cx.fill();cx.strokeStyle='#1d2a30';cx.lineWidth=1;cx.stroke();
     for(let y=vy+6;y<vy+vh-4;y+=7){const w=.5+.5*Math.sin(y*.15-now/(260-hot*180));cx.fillStyle=`rgba(${Math.round(57+198*hot)},${Math.round(214-140*hot)},${Math.round(255-200*hot)},${.15+.55*hot*w})`;cx.fillRect(vx+4,y,16,3)}
     cx.save();cx.translate(vx+12,vy-8);cx.font='600 9px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#39d6ff';cx.fillText('HEAT',0,0);cx.restore()}
@@ -45,6 +45,8 @@ function draw(dt,now){
     for(const d of L.dies){if(d.ghost)continue;cx.moveTo(L.tok.x,L.buf.y);cx.lineTo(d.x+d.s/2,L.buf.y-6);cx.lineTo(d.x+d.s/2,d.y+d.s);cx.moveTo(d.x+d.s/2,d.y);cx.lineTo(d.x+d.s/2,52);cx.lineTo(L.bill.x,52)}};
   cx.strokeStyle='rgba(57,214,255,.18)';cx.lineWidth=3;traces();cx.stroke();
   cx.setLineDash([4,14]);cx.lineDashOffset=now/(40/(1+T.util*2));cx.strokeStyle=`rgba(57,214,255,${.25+.4*T.util})`;cx.lineWidth=2;traces();cx.stroke();cx.setLineDash([]);cx.lineDashOffset=0;
+  drawCode(dt,now); // devant les pistes, derrière les puces
+  drawMoniteur(dt,now);
   // billing
   cx.font='700 12px JetBrains Mono';cx.textAlign='center';cx.textBaseline='middle';
   const bt='BILLING  $'+fmt(D.price)+' /TOK',bw=cx.measureText(bt).width+30;
@@ -121,16 +123,7 @@ function draw(dt,now){
   rr(L.users.x-L.users.w/2,L.users.y-14,L.users.w,28,8);cx.fillStyle='#06101a';cx.fill();cx.strokeStyle='#39d6ff';cx.lineWidth=1.5;cx.stroke();
   cx.fillStyle='#39d6ff';cx.font='700 12px JetBrains Mono';cx.textAlign='left';cx.fillText('USERS',L.users.x-L.users.w/2+12,L.users.y);
   cx.textAlign='right';cx.fillText(fmt(D.req)+' REQ/S',L.users.x+L.users.w/2-12,L.users.y);
-  // fans (spin faster with cooling level and temperature)
-  const fs=S.lv.cooling*.6+2+T.temp/15+(T.fanBoost||0)*25;T.fanBoost=Math.max(0,(T.fanBoost||0)-dt);for(const [fx,fy] of fanPos()){cx.save();cx.translate(fx,fy);
-    rr(-17,-17,34,34,5);cx.fillStyle='#071014';cx.fill();cx.strokeStyle='#39d6ff55';cx.lineWidth=1;cx.stroke();
-    for(const [a,b] of [[-13,-13],[13,-13],[-13,13],[13,13]]){cx.beginPath();cx.arc(a,b,1.5,0,7);cx.fillStyle='#39d6ff88';cx.fill()}
-    cx.strokeStyle='#39d6ff99';cx.beginPath();cx.arc(0,0,14,0,7);cx.stroke();cx.rotate(now/1000*fs);
-    for(let b=0;b<7;b++){cx.rotate(Math.PI*2/7);cx.beginPath();cx.moveTo(2,0);cx.quadraticCurveTo(8,-6,13,-2);cx.quadraticCurveTo(8,1,2,0);cx.fillStyle=T.temp>82?'#ff4d5e99':'#39d6ffaa';cx.fill()}
-    cx.beginPath();cx.arc(0,0,3,0,7);cx.fillStyle='#39d6ff';cx.fill();cx.restore()}
-  // space key indicator
-  if(W>=600&&!TOUCH){const kw=96,kx=12+kw/2,ky=26;cx.save();cx.translate(0,T.keyFlash*2);rr(kx-kw/2,ky-10,kw,20,5);cx.fillStyle=T.keyFlash>0?hexA('#3dffa0',.25+T.keyFlash*.4):'rgba(15,24,28,.8)';cx.fill();
-    cx.strokeStyle=hexA('#3dffa0',.25+T.keyFlash*.75);cx.lineWidth=1;cx.stroke();cx.font='600 9px JetBrains Mono';cx.textAlign='center';cx.fillStyle=hexA('#cfe3e6',.45+T.keyFlash*.55);cx.fillText('␣ ESPACE',kx,ky+1);cx.restore()}
+  drawFans(dt,now);
   // heat shimmer particles
   for(let k=heatP.length-1;k>=0;k--){const p=heatP[k];p.y-=dt*40;p.life-=dt*.9;if(p.life<=0){heatP.splice(k,1);continue}
     cx.fillStyle=`rgba(255,${Math.round(120+80*p.life)},60,${p.life*.5})`;cx.beginPath();cx.arc(p.x+Math.sin(p.ph+now/200)*4,p.y,1.5+2*(1-p.life),0,7);cx.fill()}
@@ -190,7 +183,7 @@ function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&2
 function confetti(){const cols=['#3dffa0','#39d6ff','#ffae3d','#b48cff','#ffd84d'];for(let i=0;i<120;i++)sparks.push({x:W/2+rnd(-60,60),y:H*.35,vx:rnd(-380,380),vy:rnd(-520,-80),life:rnd(1,2.2),c:cols[i%5]})}
 
 $('#stage').addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  if(fanPos().some(([fx,fy])=>Math.hypot(fx-x,fy-y)<18)){S.fanClicks++;T.fanBoost=1;sfx('tick');floats.push({x,y:y-20,t:'🌀',life:.5,c:'#39d6ff',s:14});return}if(hitSP(x,y)||hitVip(x,y)||hitV8(x,y)||hitV9(x,y))return;if(!hitFoe(x,y)&&!hitBug(x,y))doClick(x,y)});
+  if(fanPos().some(([fx,fy])=>Math.hypot(fx-x,fy-y)<fanR()+1)){S.fanClicks++;T.fanBoost=1;sfx('tick');floats.push({x,y:y-20,t:'🌀',life:.5,c:'#39d6ff',s:14});return}if(hitSP(x,y)||hitVip(x,y)||hitV8(x,y)||hitV9(x,y))return;if(!hitFoe(x,y)&&!hitBug(x,y))doClick(x,y)});
 // ESPACE = clic sur la puce. On bloque l'activation du bouton qui aurait le focus.
 addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
   if(miniKey(e))return;
