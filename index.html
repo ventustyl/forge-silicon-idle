@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Forge // Silicon Idle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/panneaux.css">
+<link rel="stylesheet" href="css/fenetres.css">
+<link rel="stylesheet" href="css/adaptatif.css">
+<link rel="stylesheet" href="css/niveaux-talents.css">
+<link rel="stylesheet" href="css/histoire-terminal.css">
+<link rel="stylesheet" href="css/confort.css">
+<link rel="stylesheet" href="css/fil-rouge.css">
+<link rel="stylesheet" href="css/monde.css">
+<link rel="stylesheet" href="css/quetes-equipe.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">FORGE<small>SILICON IDLE</small></div>
+    <div title="Argent disponible et revenus par seconde"><div class="money" id="money">$0</div><div class="rate" id="rate">+$0/s</div></div>
+    <div id="rpg" class="rpg" title="Ton niveau. Clique pour ouvrir les talents."><b id="lvB">NV 1</b><div><i id="ttlB" class="ttl"></i><div class="xpb" id="xpBar"><i id="xpI"></i></div><small id="xpT">0 / 40 XP</small></div><span id="ptB" class="ptb" style="display:none"></span></div>
+    <div class="pill hide-m">FACTURATION <b id="pPrice">$0.10</b>/tok</div>
+    <div class="pill" id="pWafer" style="display:none">◈ <b id="wafers">0</b> wafers</div>
+    <div id="buffs"></div>
+    <div class="spacer"></div>
+    <div id="chapter"></div>
+    <button class="hbtn" id="bBell" title="Notifications (N)">🔔<span id="bellN" class="bell"></span></button>
+    <button class="hbtn" id="bSound" title="Son">🔊</button>
+    <button class="hbtn" id="bStats" title="Stats">📊</button>
+    <button class="hbtn" id="bMk" title="Marché de Lina (K)" style="display:none">🛒</button><button class="hbtn" id="bFull" title="Plein écran (F)">⛶</button><button class="hbtn" id="bSet" title="Options">⚙</button><span id="saveI" title="Partie sauvegardée">💾</span>
+  </header>
+
+  <aside id="sys">
+    <div class="g" id="gMain" style="display:none"></div>
+    <div class="g" id="gCt" style="display:none"><h4>📜 CONTRAT</h4><div id="ctOff"></div><div id="ctTxt"></div><div class="bar"><i id="bCt"></i></div><div class="s" id="sCt"></div></div>
+    <div class="g" id="gObj" style="display:none"><h4 id="objH">📋 CHAPITRE</h4><div id="objL"></div></div>
+    <div class="g" id="gMis" style="display:none"><h4>🎯 MISSIONS</h4><div id="misList"></div></div>
+    <div class="g" id="gDay" style="display:none"><h4 id="dayH">☀ DÉFIS DU JOUR</h4><div id="dayL"></div></div>
+    <div class="g" id="gClock" title="Fréquence moyenne effective des cœurs. Plus haute = plus de tokens traités, mais plus de chaleur et de watts."><h4>HORLOGE</h4><div class="v" id="vClock">1.00 GHz</div>
+      <svg class="wave" viewBox="0 0 200 26" preserveAspectRatio="none"><path id="wavePath"/></svg><div class="s" id="sClock">moyenne effective</div></div>
+    <div class="g" id="gTemp" title="Au-delà de 80°C la puce se bride. Entre 72 et 80°C : ZONE CRITIQUE, vitesse +15%. Au-delà de 84°C, des cœurs peuvent griller."><h4>TEMPÉRATURE</h4><div class="v" id="vTemp">22°C</div><div class="bar"><i id="bTemp"></i><span class="mark"></span></div><div class="s" id="sTemp">bridage à 83°C</div></div>
+    <div class="g" id="gPow" title="Watts consommés / disponibles. Si la consommation dépasse l'alimentation : brownout, tout ralentit."><h4>ALIMENTATION</h4><div class="v" id="vPow">0 W</div><div class="bar"><i id="bPow"></i></div><div class="s" id="sPow">sur 50 W</div></div>
+    <div class="g" id="gBuf" title="Tokens en attente de traitement. Si le tampon déborde, des tokens sont perdus."><h4>MÉMOIRE TAMPON</h4><div class="v" id="vBuf">0</div><div class="bar"><i id="bBuf"></i></div><div class="s" id="sBuf">tokens en file</div></div>
+    <div class="g" title="Ce qui limite ta production : la demande (utilisateurs) ou la capacité (cœurs). Les synergies de clusters s'affichent ici."><h4>FLUX</h4><div id="bottleneck"></div></div>
+  </aside>
+
+  <section id="stage">
+    <canvas id="cv"></canvas>
+    <div id="golden">◆</div>
+    <div id="skills"></div>
+    <div id="banner"></div>
+    <div id="ticker" style="display:none"></div>
+    <div id="hintClick">▲ CLIQUE SUR LA PUCE OU APPUIE SUR ESPACE ▲</div>
+  </section>
+
+  <section id="shop">
+    <div class="tabs">
+      <button class="tab on" data-t="hw">MATÉRIEL<span class="dot"></span></button>
+      <button class="tab" data-t="story">HISTOIRE<span class="dot"></span></button>
+      <button class="tab" data-t="world" id="tabWorld" style="display:none">MONDE<span class="dot"></span></button>
+      <button class="tab" data-t="rd" id="tabRd" style="display:none">R&amp;D<span class="dot"></span></button>
+      <button class="tab" data-t="tal" id="tabTal">TALENTS<span class="dot"></span></button>
+      <button class="tab" data-t="ach">SUCCÈS<span class="dot"></span></button>
+      <button class="tab" data-t="codex">CODEX<span class="dot"></span></button>
+      <button class="tab" data-t="log">JOURNAL<span class="dot"></span></button>
+      <button class="tab" data-t="arc" id="tabArc" style="display:none">ARCHIVES<span class="dot"></span></button>
+    </div>
+    <div class="mode" id="modeBar">ACHAT <button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="100">x100</button><button data-m="0">MAX</button><button data-m="-1" title="Acheter jusqu'au prochain palier">PALIER</button></div>
+    <div id="list"></div>
+  </section>
+</div>
+<div id="feed"></div>
+<div id="toast"></div>
+<div id="credits"></div>
+<div id="pause"><div><b>PAUSE</b><small>P, ÉCHAP OU CLIC POUR REPRENDRE</small></div></div>
+<div id="scene"><div class="sc-box"><div class="sc-title" id="scTitle"></div>
+  <div class="sc-row"><div class="sc-por" id="scPor"></div><div class="sc-body"><div class="sc-name" id="scName"></div><div class="sc-txt" id="scTxt"></div></div></div>
+  <div class="sc-ch" id="scCh"></div>
+  <div class="sc-hint">CLIC / ESPACE pour continuer · <button id="scSkip">PASSER ▸▸</button></div></div></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="lvup"><div class="lr"></div><div class="lr r2"></div><div class="lc"><small>NIVEAU</small><b id="lvN">2</b><i id="lvS"></i></div></div>
+<div id="cine"><div class="bg"></div><div class="bar t"></div><div class="bar b"></div><div class="cn"><small id="cineN"></small><b id="cineT"></b><i id="cineL"></i><span class="ln"></span></div></div>
+<div id="term"><div class="tbox"><div class="tbar"><span>MAYA@GARAGE — tty0 — vieux terminal</span><button id="tClose">✕</button></div><div id="tout"></div><div class="tin"><span>maya@forge:~$</span><input id="tin" autocomplete="off" spellcheck="false" maxlength="60"></div></div></div>
+
+<!-- Scripts classiques (pas de modules) : le jeu s'ouvre par double-clic.
+     L'ordre compte : chaque fichier peut compléter ou remplacer ce que les précédents définissent. -->
+<script src="js/base/outils.js"></script>
+<script src="js/base/donnees.js"></script>
+<script src="js/base/etat.js"></script>
+<script src="js/base/economie.js"></script>
+<script src="js/base/clic.js"></script>
+<script src="js/jeu/bonus.js"></script>
+<script src="js/jeu/contrats-bugs.js"></script>
+<script src="js/jeu/defis-missions.js"></script>
+<script src="js/jeu/quetes-origine.js"></script>
+<script src="js/jeu/raids.js"></script>
+<script src="js/histoire/scenes.js"></script>
+<script src="js/histoire/choix-fins.js"></script>
+<script src="js/histoire/chapitres.js"></script>
+<script src="js/histoire/codex-skins.js"></script>
+<script src="js/jeu/succes-prestige.js"></script>
+<script src="js/interface/affichage.js"></script>
+<script src="js/interface/son-options.js"></script>
+<script src="js/interface/sauvegarde.js"></script>
+<script src="js/rendu/puce.js"></script>
+<script src="js/jeu/synergies.js"></script>
+<script src="js/histoire/relations.js"></script>
+<script src="js/interface/confort.js"></script>
+<script src="js/histoire/portraits.js"></script>
+<script src="js/histoire/entre-chapitres.js"></script>
+<script src="js/histoire/archives.js"></script>
+<script src="js/histoire/terminal.js"></script>
+<script src="js/jeu/dilemmes-minijeux.js"></script>
+<script src="js/interface/graphiques.js"></script>
+<script src="js/interface/musique.js"></script>
+<script src="js/rendu/decors.js"></script>
+<script src="js/jeu/epreuves-vip.js"></script>
+<script src="js/jeu/talents-niveaux.js"></script>
+<script src="js/jeu/ameliorations.js"></script>
+<script src="js/jeu/ameliorations-suite.js"></script>
+<script src="js/histoire/fil-rouge.js"></script>
+<script src="js/histoire/fil-rouge-contenu.js"></script>
+<script src="js/jeu/fil-rouge-jeu.js"></script>
+<script src="js/monde/donnees.js"></script>
+<script src="js/monde/moteur.js"></script>
+<script src="js/monde/interface.js"></script>
+<script src="js/histoire/equipe-objets.js"></script>
+<script src="js/histoire/quetes-principales.js"></script>
+<script src="js/histoire/quetes-personnages.js"></script>
+<script src="js/histoire/conversations.js"></script>
+<script src="js/histoire/quetes-moteur.js"></script>
+<script src="js/interface/onglet-histoire.js"></script>
+<script src="js/demarrage.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* niveaux-talents.css — niveaux, expérience, talents */
+
+/* ================= V7 ================= */
+.rpg{display:flex;align-items:center;gap:8px;border:1px solid #2a3a40;border-radius:10px;padding:4px 10px;cursor:pointer;background:linear-gradient(180deg,#0f1a1f,#0a1114);position:relative}
+.rpg:hover{border-color:var(--gold)}
+.rpg b{font:700 14px var(--head);color:var(--gold);letter-spacing:.08em;text-shadow:0 0 10px rgba(255,216,77,.4)}
+.rpg small{font-size:9px;color:var(--dim);display:block;margin-top:2px}
+.xpb{width:110px;height:6px;background:#111b1f;border-radius:3px;overflow:hidden}
+.xpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffae3d,#ffd84d);box-shadow:0 0 8px #ffd84d;transition:width .4s}
+.ptb{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#2a1600;font-size:10px;font-weight:800;border-radius:9px;padding:1px 6px;animation:pulse .6s infinite alternate}
+.rpg.lvl{animation:lvlp .9s}
+@keyframes lvlp{30%{box-shadow:0 0 30px var(--gold);border-color:var(--gold);transform:scale(1.08)}}
+.tab#tabTal.glow{color:var(--gold)}
+.xpfly{position:fixed;z-index:80;pointer-events:none;font:800 12px var(--mono);color:var(--gold);text-shadow:0 0 8px #ffae3d;transition:transform .85s cubic-bezier(.5,0,.8,.4),opacity .85s}
+#lvup{position:fixed;inset:0;z-index:72;pointer-events:none;display:none;place-items:center}
+#lvup.on{display:grid}
+#lvup .lr{position:absolute;left:50%;top:45%;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 40px var(--gold),inset 0 0 30px rgba(255,216,77,.4);animation:lring 1.4s ease-out forwards}
+#lvup .lr.r2{animation-delay:.25s;border-color:#ffae3d}
+#lvup .lc{position:absolute;left:50%;top:45%;translate:-50% -50%;text-align:center;animation:lpop 2.6s ease-out forwards}
+#lvup small{display:block;font:600 12px var(--mono);letter-spacing:.5em;color:#ffe7a0}
+#lvup b{display:block;font:700 72px/1 var(--head);color:var(--gold);text-shadow:0 0 30px #ffae3d,0 0 60px rgba(255,216,77,.5)}
+#lvup i{display:block;font:600 12px var(--mono);font-style:normal;color:#cfe3e6;margin-top:8px;letter-spacing:.1em;background:rgba(5,8,10,.8);padding:4px 10px;border-radius:6px}
+@keyframes lring{0%{transform:scale(.2);opacity:1}100%{transform:scale(4.5);opacity:0}}
+@keyframes lpop{0%{opacity:0;scale:.4}15%{opacity:1;scale:1.15}25%{scale:1}80%{opacity:1}100%{opacity:0;translate:-50% -80%}}
+.obj{font-size:11px;padding:2px 0;color:#a9bfc3}.obj.ok{color:var(--green);text-decoration:line-through;text-decoration-color:rgba(61,255,160,.4)}
+.obj.pop{animation:objp .9s}@keyframes objp{0%{transform:scale(1.15);color:#fff;text-shadow:0 0 10px var(--green)}}
+.obj-r{font-size:9.5px;color:var(--dim);margin-top:4px}
+.tal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px}
+.tal-head b{font:700 20px var(--head);color:var(--gold)}.tal-head small{display:block;font-size:9.5px;color:var(--dim);max-width:200px}
+.tn.can circle:first-child{animation:pulse .7s infinite alternate}
+.tn.flash{animation:tnf .8s}@keyframes tnf{30%{transform:scale(1.4)}}
+.tcard.car:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(255,216,77,.25)}
+.tab{padding:10px 2px;font-size:9.5px;letter-spacing:.03em}
+@media (max-width:1000px){.rpg .xpb{width:70px}}
+

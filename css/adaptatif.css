@@ -1,0 +1,28 @@
+/* adaptatif.css — effets réduits et petits écrans */
+
+/* reduced effects */
+body.lowfx .buff,body.lowfx .sk.ready,body.lowfx .hot,body.lowfx #golden,body.lowfx .orb,body.lowfx .orb::after,body.lowfx #hintClick{animation:none!important}
+body.lowfx #banner.show{animation:banLow 2.6s forwards}
+@keyframes banLow{0%,85%{opacity:1}100%{opacity:0}}
+
+@media (max-width:600px){
+  #app{grid-template-rows:auto 60vh auto auto;padding:6px;gap:6px}
+  #skills{left:50%;top:auto;bottom:46px;translate:-50% 0;flex-direction:row;gap:10px}
+  .sk{width:44px;height:44px;font-size:17px}
+  #hintClick{bottom:auto;top:58px;font-size:10px;letter-spacing:.1em;white-space:nowrap}
+  .card{grid-template-columns:32px 1fr auto;gap:8px}
+  .buy{min-width:80px}
+  #chapter{font-size:10px}
+}
+@media (max-width:1000px){
+  html,body{overflow:auto}
+  #app{grid-template-columns:1fr;grid-template-rows:auto 52vh auto auto;height:auto}
+  #stage{grid-row:2}
+  #sys{grid-row:3;flex-direction:row;overflow-x:auto;padding-bottom:2px}
+  #sys .g{min-width:150px;flex-shrink:0}
+  #shop{grid-row:4;min-height:70vh}
+  header{flex-wrap:wrap;gap:8px}
+  .money{font-size:22px}
+  .pill.hide-m{display:none}
+}
+
