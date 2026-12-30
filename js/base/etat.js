@@ -14,6 +14,8 @@ function baseClusters(){return S.syn>=5&&S.chal!=='nocl'?[{cores:1,clock:0},{cor
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 const T={temp:22,queue:0,combo:1,lastClick:0,rate:0,earnAcc:0,buffs:[],nextEvent:40,dropping:0,util:0,tab:'hw',auto:0,cd:{},bugs:[],nextBug:60,ct:null,nextCt:25,shown:S.money,seen:[],pop:[[],[],[],[]],nextOrb:20,comboCd:0,storm:0,keyFlash:0,billGlow:0,raid:null,hist:[],slow:0,clType:null,nextGlitch:90,pstreak:0,tier:0,bph:0,lastOrb:null,nextInter:240,lastBuy:0,runTier:0,offers:null,forkOpen:0,lastRep:0};
+// V12 : objectifs épinglés, volets ouverts, réglages de l'Autoscaler, dernier onglet de COLLECTION
+S.v12=Object.assign({pin:[],open:{},col:'ach'},S.v12||{});S.v12.auto=Object.assign({s:'prix',b:50,p:{}},S.v12.auto||{});
 const R=id=>S.res[id]||0;
 const ghz=i=>1+.1*S.cl[i].clock;
 const totCores=()=>S.cl.reduce((a,c)=>a+c.cores,0);

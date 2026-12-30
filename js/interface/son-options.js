@@ -35,9 +35,9 @@ $('#bSound').onclick=()=>{S.sound=!S.sound;$('#bSound').textContent=S.sound?'�
 function drawChart(id,pts,step,log,hi=-1){
   const c=$('#'+id);if(!c)return;const tip=c.parentElement.querySelector('.tip');
   const w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
-  g.font='9px JetBrains Mono';g.fillStyle='#4b5d64';
+  g.font='11px JetBrains Mono';g.fillStyle='#7f979f';
   if(pts.length<2){g.textAlign='center';g.fillText('Pas encore assez de données',w/2,h/2);return}
-  const P={l:50,r:8,t:10,b:18},tr=v=>log?Math.log10(Math.max(v,1e-3)):v,vs=pts.map(tr);
+  const P={l:64,r:8,t:10,b:18},tr=v=>log?Math.log10(Math.max(v,1e-3)):v,vs=pts.map(tr);
   let lo=log?Math.min(...vs):0,hi2=Math.max(...vs);if(hi2-lo<1e-9)hi2=lo+1;
   const X=i=>P.l+i/(pts.length-1)*(w-P.l-P.r),Y=v=>h-P.b-(tr(v)-lo)/(hi2-lo)*(h-P.t-P.b);
   g.strokeStyle='#1a262b';g.lineWidth=1;g.textAlign='right';g.textBaseline='middle';
@@ -45,7 +45,7 @@ function drawChart(id,pts,step,log,hi=-1){
   g.textBaseline='alphabetic';g.textAlign='left';g.fillText('-'+dur((pts.length-1)*step),P.l,h-4);g.textAlign='right';g.fillText('maintenant',w-P.r,h-4);
   g.beginPath();pts.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.lineTo(X(pts.length-1),h-P.b);g.lineTo(X(0),h-P.b);g.closePath();g.fillStyle='rgba(61,255,160,.08)';g.fill();
   g.beginPath();pts.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.strokeStyle='#3dffa0';g.lineWidth=2;g.lineJoin='round';g.stroke();
-  if(hi>=0){const x=X(hi),y=Y(pts[hi]);g.strokeStyle='#4b5d64';g.lineWidth=1;g.beginPath();g.moveTo(x,P.t);g.lineTo(x,h-P.b);g.stroke();
+  if(hi>=0){const x=X(hi),y=Y(pts[hi]);g.strokeStyle='#7f979f';g.lineWidth=1;g.beginPath();g.moveTo(x,P.t);g.lineTo(x,h-P.b);g.stroke();
     g.beginPath();g.arc(x,y,4.5,0,7);g.fillStyle='#3dffa0';g.fill();g.strokeStyle='#0b1114';g.lineWidth=2;g.stroke();
     tip.style.display='block';tip.innerHTML=`<b>${$f(pts[hi])}/s</b> · il y a ${dur((pts.length-1-hi)*step)}`;tip.style.left=clamp(x-tip.offsetWidth/2,0,w-tip.offsetWidth)+'px';tip.style.top=(c.offsetTop-26)+'px'}
   else tip.style.display='none';
@@ -53,18 +53,18 @@ function drawChart(id,pts,step,log,hi=-1){
   c.onpointerleave=()=>drawChart(id,pts,step,log);
 }
 $('#bSet').onclick=()=>{let ex='';try{ex=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
- modal(`<h2>⚙ OPTIONS</h2><h5 style="font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">APPARENCE DE LA PUCE</h5>
+ modal(`<h2>⚙ OPTIONS</h2><h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">APPARENCE DE LA PUCE</h5>
  <div class="skins">${Object.entries(SKINS).map(([k,s])=>`<button class="skin ${S.skin===k?'on':''}" data-sk="${k}" ${s.ok()?'':'disabled'}><i>${s.c.map(c=>`<b style="background:${c}"></b>`).join('')}</i>${s.ok()?s.n:'🔒 '+s.how}</button>`).join('')}</div>
- <h5 style="font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">NOM DE LA PUCE</h5><input id="oName" maxlength="16" placeholder="NEURON-0" value="${(S.chipName||'').replace(/"/g,'')}" style="width:100%;margin-bottom:14px;background:#05090b;color:var(--txt);border:1px solid var(--line);border-radius:8px;font:12px var(--mono);padding:8px">
- <h5 style="font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">ACCESSIBILITÉ</h5><div class="row" style="margin-bottom:10px"><button class="bigbtn n" id="oCb">DALTONIEN : ${S.cb?'OUI':'NON'}</button><button class="bigbtn n" id="oFs">TEXTE : ${Math.round((S.fs||1)*100)}%</button><button class="bigbtn n" id="oHold">MAINTENIR ESPACE : ${S.hold?'OUI':'NON'}</button></div>
- <p style="font-size:11px">Raccourcis clavier : appuie sur <b>H</b>.</p>
- <div class="row" style="margin-bottom:14px"><button class="bigbtn n" id="oFx">EFFETS RÉDUITS : ${S.lowfx?'OUI':'NON'}</button></div><p style="font-size:11px">Effets réduits : coupe tremblements, flashs, halos lumineux et réduit les particules. Plus fluide sur les petits appareils.</p><div class="row" style="margin-bottom:14px"><button class="bigbtn n" id="oSci">NOTATION : ${S.v8.sci?'SCIENTIFIQUE':'COURTE'}</button><button class="bigbtn n" id="oVib">VIBRATIONS : ${S.v8.vib?'OUI':'NON'}</button></div>${v9Opts()}<h5 style="font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">SON</h5>
+ <h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">NOM DE LA PUCE</h5><input id="oName" maxlength="16" placeholder="NEURON-0" value="${(S.chipName||'').replace(/"/g,'')}" style="width:100%;margin-bottom:14px;background:#05090b;color:var(--txt);border:1px solid var(--line);border-radius:8px;font:13px var(--mono);padding:8px">
+ <h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">ACCESSIBILITÉ</h5><div class="row" style="margin-bottom:10px"><button class="bigbtn n" id="oCb">DALTONIEN : ${S.cb?'OUI':'NON'}</button><button class="bigbtn n" id="oFs">TEXTE : ${Math.round((S.fs||1)*100)}%</button><button class="bigbtn n" id="oHold">MAINTENIR ESPACE : ${S.hold?'OUI':'NON'}</button></div>
+ <p style="font-size:12.5px">Raccourcis clavier : appuie sur <b>H</b>.</p>
+ <div class="row" style="margin-bottom:14px"><button class="bigbtn n" id="oFx">EFFETS RÉDUITS : ${S.lowfx?'OUI':'NON'}</button></div><p style="font-size:12.5px">Effets réduits : coupe tremblements, flashs, halos lumineux et réduit les particules. Plus fluide sur les petits appareils.</p><div class="row" style="margin-bottom:14px"><button class="bigbtn n" id="oSci">NOTATION : ${S.v8.sci?'SCIENTIFIQUE':'COURTE'}</button><button class="bigbtn n" id="oVib">VIBRATIONS : ${S.v8.vib?'OUI':'NON'}</button></div>${v9Opts()}<h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">SON</h5>
  <div class="row" style="margin-bottom:10px"><button class="bigbtn n" id="oSnd">SON : ${S.sound?'OUI':'COUPÉ'}</button><button class="bigbtn n" id="oMus">MUSIQUE : ${S.music?'OUI':'NON'}</button></div>
  ${[['m','Général'],['s','Effets'],['a','Ambiance'],['mu','Musique']].map(([k,n])=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" value="${Math.round((S.vol[k]??1)*100)}" data-vol="${k}"><span id="vv_${k}">${Math.round((S.vol[k]??1)*100)}%</span></label>`).join('')}
- <h5 style="font-size:10px;letter-spacing:.2em;color:var(--dim);margin:14px 0 8px">SAUVEGARDE</h5>
- <p style="font-size:11px">Sauvegarde auto toutes les 10s. Copie ce code (ou télécharge-le) pour transférer ta partie ou la mettre à l'abri. Les anciens codes restent valables.</p><textarea id="sv" spellcheck="false">${ex}</textarea>
+ <h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin:14px 0 8px">SAUVEGARDE</h5>
+ <p style="font-size:12.5px">Sauvegarde auto toutes les 10s. Copie ce code (ou télécharge-le) pour transférer ta partie ou la mettre à l'abri. Les anciens codes restent valables.</p><textarea id="sv" spellcheck="false">${ex}</textarea>
  <div class="row" style="margin-bottom:8px"><button class="bigbtn n" id="oCopy">📋 COPIER</button><button class="bigbtn n" id="oDl">💾 TÉLÉCHARGER</button><button class="bigbtn n" id="oFile">📂 OUVRIR UN FICHIER</button><input type="file" id="oFin" accept=".txt,.json,text/plain,application/json" style="display:none"></div>
- <p id="oMsg" style="font-size:11px;min-height:1.2em;margin-bottom:8px"></p>
+ <p id="oMsg" style="font-size:12.5px;min-height:1.2em;margin-bottom:8px"></p>
  <div class="row"><button class="bigbtn g" id="oImp">IMPORTER</button><button class="bigbtn n" id="oRst" style="color:var(--red)">TOUT EFFACER</button><button class="bigbtn n" onclick="closeModal()">FERMER</button></div>`);
  const msg=(t,ok)=>{$('#oMsg').textContent=t;$('#oMsg').style.color=ok?'var(--green)':'var(--red)'};
  $('#oSnd').onclick=()=>{S.sound=!S.sound;$('#bSound').textContent=S.sound?'🔊':'🔇';$('#oSnd').textContent='SON : '+(S.sound?'OUI':'COUPÉ');applyVol()};

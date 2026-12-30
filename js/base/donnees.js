@@ -94,7 +94,7 @@ const RD=[
  {id:'deal',b:1,ic:'🤝',name:'Négociateur',d:'Contrats : +50% de récompense',max:5,c:2,g:1.8},
  {id:'hype',b:1,ic:'📣',name:'Machine à hype',d:'Événements +30% plus fréquents',max:5,c:3,g:2},
  {id:'magnet',b:1,ic:'🧲',name:'Aimant à bonus',d:'Bonus flottants +25% plus fréquents et +2s de durée',max:5,c:2,g:1.8},
- {id:'autobuy',b:1,ic:'⚙',name:'Autoscaler',d:'Achète auto l\'upgrade le moins cher (toggle)',max:1,c:8,g:1},
+ {id:'autobuy',b:1,ic:'⚙',name:'Autoscaler',d:'Achète les améliorations à ta place, selon tes réglages',max:1,c:8,g:1},
  {id:'finger',b:2,ic:'👆',name:'Doigts d\'or',d:'Clics x2',max:10,c:1,g:1.7},
  {id:'luck',b:2,ic:'🍀',name:'Trèfle quantique',d:'+2% de chance de clic critique (x10)',max:5,c:2,g:1.8},
  {id:'auto',b:2,ic:'🤖',name:'Bot de requêtes',d:'+2 clics auto/s',max:10,c:2,g:1.6},

@@ -38,9 +38,9 @@ function tickCho(){
 }
 function renderCho(){
   const c=Math.min(S.chapter,CHO.length-1);if(c<0){$('#gObj').style.display='none';return}$('#gObj').style.display='';
-  const done=CHO[c].filter((_,j)=>S.rpg.cho[c+'_'+j]).length,sig=c+':'+done+':'+(T.choPop||'');if($('#gObj').dataset.sig===sig)return;$('#gObj').dataset.sig=sig;
+  const done=CHO[c].filter((_,j)=>S.rpg.cho[c+'_'+j]).length,sig=c+':'+done+':'+(T.choPop||'')+S.v12.pin.join();if($('#gObj').dataset.sig===sig)return;$('#gObj').dataset.sig=sig;
   $('#objH').innerHTML=`📋 CHAPITRE ${c+1} · ${done}/4${S.rpg.mast[c]?' ★':''}`;
-  $('#objL').innerHTML=CHO[c].map(([t],j)=>{const id=c+'_'+j,ok=S.rpg.cho[id];return`<div class="obj ${ok?'ok':''} ${T.choPop===id?'pop':''}">${ok?'✔':'○'} ${t}</div>`}).join('')+(done<4?`<div class="obj-r">Récompense : XP · les 4 = ★ +1 point de talent</div>`:'');
+  $('#objL').innerHTML=CHO[c].map(([t],j)=>{const id=c+'_'+j,ok=S.rpg.cho[id];return`<div class="obj ${ok?'ok':''} ${T.choPop===id?'pop':''}">${ok?'✔':pinB('o:'+id)+'○'} ${t}</div>`}).join('')+(done<4?`<div class="obj-r">Récompense : XP · les 4 = ★ +1 point de talent</div>`:'');
   T.choPop=null;
 }
 /* ---- XP: earned from everything you do, measured once per second from your stats ---- */

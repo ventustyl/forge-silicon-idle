@@ -12,8 +12,8 @@ const CHAL={'':['Aucun','Run normal'],noclick:['Sans les mains','Clics manuels d
 function tapeout(){
   const w=waferGain();if(w<1)return;const ww=Math.round((w+(S.choice.army==='b'?1:0))*(S.chal?2:1)*v10Waf()*tmul('waf'));let pick='';
   modal(`<h2 style="color:var(--violet)">◈ TAPE-OUT</h2><p>On grave une nouvelle génération de NEURON. Argent, matériel et clusters repartent de zéro.<br>Tu gagnes <b style="color:var(--violet)">${ww} wafers</b>${S.chal?' (x2 : défi « '+CHAL[S.chal][0]+' » réussi !)':''}.</p>
-  ${runSummary()}<h5 style="font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">DÉFI POUR LE PROCHAIN RUN · WAFERS x2 AU TAPE-OUT SUIVANT</h5>
-  <div class="skins" id="chals">${Object.entries(CHAL).map(([k,c])=>`<button class="skin ${k===''?'on':''}" data-ch="${k}"><b style="display:block;font-size:11px">${S.chalDone[k]?'✔ ':''}${c[0]}</b>${c[1]}</button>`).join('')}</div>
+  ${runSummary()}<h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">DÉFI POUR LE PROCHAIN RUN · WAFERS x2 AU TAPE-OUT SUIVANT</h5>
+  <div class="skins" id="chals">${Object.entries(CHAL).map(([k,c])=>`<button class="skin ${k===''?'on':''}" data-ch="${k}"><b style="display:block;font-size:12.5px">${S.chalDone[k]?'✔ ':''}${c[0]}</b>${c[1]}</button>`).join('')}</div>
   <div class="row"><button class="bigbtn" id="tY">GRAVER</button><button class="bigbtn n" onclick="closeModal()">PAS ENCORE</button></div>`);
   requestAnimationFrame(()=>drawChart('chT',S.rh.p.slice(),S.rh.s,true));
   $('#chals').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{pick=b.dataset.ch;$('#chals').querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));sfx('tick')});

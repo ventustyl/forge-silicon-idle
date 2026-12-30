@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/arbre-talents.css">
 <link rel="stylesheet" href="css/statistiques.css">
 <link rel="stylesheet" href="css/archives.css">
+<link rel="stylesheet" href="css/a-faire.css">
 <link rel="stylesheet" href="css/ecran-titre.css">
 </head>
 <body>
@@ -41,12 +42,16 @@
     <button class="hbtn" id="bMk" title="Marché de Lina (K)" style="display:none">🛒</button><button class="hbtn" id="bFull" title="Plein écran (F)">⛶</button><button class="hbtn" id="bSet" title="Options">⚙</button><span id="saveI" title="Partie sauvegardée">💾</span>
   </header>
 
+  <div id="gauche">
   <aside id="sys">
+    <div id="todo"><h3>À FAIRE</h3>
     <div class="g" id="gMain" style="display:none"></div>
+    <div class="g" id="gPin" style="display:none"><h4>📌 ÉPINGLÉS</h4><div id="pinL"></div></div>
     <div class="g" id="gCt" style="display:none"><h4>📜 CONTRAT</h4><div id="ctOff"></div><div id="ctTxt"></div><div class="bar"><i id="bCt"></i></div><div class="s" id="sCt"></div></div>
-    <div class="g" id="gObj" style="display:none"><h4 id="objH">📋 CHAPITRE</h4><div id="objL"></div></div>
-    <div class="g" id="gMis" style="display:none"><h4>🎯 MISSIONS</h4><div id="misList"></div></div>
-    <div class="g" id="gDay" style="display:none"><h4 id="dayH">☀ DÉFIS DU JOUR</h4><div id="dayL"></div></div>
+    <div class="g repli" id="gMis" style="display:none"><button class="rep-h" data-rep="mis"><span id="misH">🎯 MISSIONS</span><i>▾</i></button><div id="misList"></div></div>
+    <div class="g repli" id="gObj" style="display:none"><button class="rep-h" data-rep="obj"><span id="objH">📋 CHAPITRE</span><i>▾</i></button><div id="objL"></div></div>
+    <div class="g repli" id="gDay" style="display:none"><button class="rep-h" data-rep="day"><span id="dayH">☀ DÉFIS DU JOUR</span><i>▾</i></button><div id="dayL"></div></div>
+    </div>
     <div class="g" id="gClock" title="Fréquence moyenne effective des cœurs. Plus haute = plus de tokens traités, mais plus de chaleur et de watts."><h4>HORLOGE</h4><div class="v" id="vClock">1.00 GHz</div>
       <svg class="wave" viewBox="0 0 200 26" preserveAspectRatio="none"><path id="wavePath"/></svg><div class="s" id="sClock">moyenne effective</div></div>
     <div class="g" id="gTemp" title="Au-delà de 80°C la puce se bride. Entre 72 et 80°C : ZONE CRITIQUE, vitesse +15%. Au-delà de 84°C, des cœurs peuvent griller."><h4>TEMPÉRATURE</h4><div class="v" id="vTemp">22°C</div><div class="bar"><i id="bTemp"></i><span class="mark"></span></div><div class="s" id="sTemp">bridage à 83°C</div></div>
@@ -54,14 +59,16 @@
     <div class="g" id="gBuf" title="Tokens en attente de traitement. Si le tampon déborde, des tokens sont perdus."><h4>MÉMOIRE TAMPON</h4><div class="v" id="vBuf">0</div><div class="bar"><i id="bBuf"></i></div><div class="s" id="sBuf">tokens en file</div></div>
     <div class="g" title="Ce qui limite ta production : la demande (utilisateurs) ou la capacité (cœurs). Les synergies de clusters s'affichent ici."><h4>FLUX</h4><div id="bottleneck"></div></div>
   </aside>
+  <div id="msgs" aria-label="Messages"><div id="feed"></div></div>
+  </div>
 
   <section id="stage">
     <canvas id="cv"></canvas>
     <div id="golden">◆</div>
-    <div id="skills"></div>
     <div id="banner"></div>
     <div id="ticker" style="display:none"></div>
     <div id="hintClick">▲ CLIQUE SUR LA PUCE OU APPUIE SUR ESPACE ▲</div>
+    <div id="skills"></div>
   </section>
 
   <section id="shop">
@@ -71,18 +78,21 @@
       <button class="tab" data-t="world" id="tabWorld" style="display:none">MONDE<span class="dot"></span></button>
       <button class="tab" data-t="rd" id="tabRd" style="display:none">R&amp;D<span class="dot"></span></button>
       <button class="tab" data-t="tal" id="tabTal">TALENTS<span class="dot"></span></button>
+      <button class="tab" data-t="col" title="Succès, codex, journal et archives">COLLECTION</button>
+    </div>
+    <div class="tabs sous" id="sousTabs" style="display:none">
       <button class="tab" data-t="ach">SUCCÈS<span class="dot"></span></button>
       <button class="tab" data-t="codex">CODEX<span class="dot"></span></button>
-      <button class="tab" data-t="log">JOURNAL<span class="dot"></span></button>
+      <button class="tab" data-t="log">JOURNAL</button>
       <button class="tab" data-t="arc" id="tabArc" style="display:none">ARCHIVES<span class="dot"></span></button>
     </div>
     <div class="mode" id="modeBar">ACHAT <button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="100">x100</button><button data-m="0">MAX</button><button data-m="-1" title="Acheter jusqu'au prochain palier">PALIER</button></div>
+    <div id="autoBar" style="display:none"></div>
     <div id="list"></div>
   </section>
 </div>
 <div id="arbre" role="dialog" aria-label="Arbre des talents"></div>
 <div id="stats" role="dialog" aria-label="Statistiques"></div>
-<div id="feed"></div>
 <div id="toast"></div>
 <div id="credits"></div>
 <div id="pause"><div><b>PAUSE</b><small>P, ÉCHAP OU CLIC POUR REPRENDRE</small></div></div>
@@ -149,6 +159,8 @@
 <script src="js/histoire/conversations.js"></script>
 <script src="js/histoire/quetes-moteur.js"></script>
 <script src="js/interface/onglet-histoire.js"></script>
+<script src="js/interface/a-faire.js"></script>
+<script src="js/interface/autoscaler.js"></script>
 <script src="js/interface/arbre-talents.js"></script>
 <script src="js/interface/statistiques.js"></script>
 <script src="js/interface/archives.js"></script>

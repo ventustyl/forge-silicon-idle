@@ -4,26 +4,30 @@
 function gateHTML(){const n=CH[S.chapter+1];if(!n)return'';const q=MAIN11(S.chapter),a=S.life>=n.at,b=!q||S.qDone[q.id];return`Chapitre ${S.chapter+2}, il faut :<br>${a?'<b>✔</b>':'○'} ${$f(n.at)} gagnés au total${a?'':' ('+$f(S.life)+')'}<br>${b?'<b>✔</b>':'○'} la quête principale`}
 function btn11(q,r,mini){const st=q.steps[r.s];return st.talk?`<button class="q11b" data-q11="go:${q.id}">💬 PARLER À ${WHO[st.talk][3].split(' ')[0].toUpperCase()}</button>`:st.fork?`<button class="q11b" data-q11="go:${q.id}">⚖ DÉCIDER</button>`:
   (canHelp(st,r)?`<button class="q11b n" data-q11="help:${q.id}">🤝 DEMANDER UN COUP DE MAIN</button>`:'')+(st.act&&S.time-r.t>45&&!T.raid?`<button class="q11b n" data-q11="act:${q.id}">${st.act[0]}</button>`:'')}
+// une ligne : l'argent qui manque pour le chapitre suivant (le détail est dans l'onglet HISTOIRE)
+function gateMini(){const n=CH[S.chapter+1];return!n||S.life>=n.at?'':`Chapitre ${S.chapter+2} : <b>${$f(S.life)}</b> gagnés sur ${$f(n.at)}`}
+// bloc d'une quête en cours : étape, progression, bouton
+function qBloc([q,r]){const st=q.steps[r.s],p=stPg(st,r);return`<div class="q11s">${stT(st)}${st.n?` <small>${Math.min(st.n,Math.floor(st.v()-r.b))}/${st.n}</small>`:''}${st.hint&&!st.talk?`<br><small>${st.hint}</small>`:''}</div>${st.talk||st.fork||st.wait?'':`<div class="bar"><i style="width:${p*100}%;background:${q.main!==undefined?'var(--gold)':WHO[q.who][1]}"></i></div>`}${btn11(q,r)}`}
 function renderMissions(){
   const A=act11(),g=$('#gMain'),mq=MAIN11(S.chapter);let h='';
-  const one=([q,r])=>{const st=q.steps[r.s],p=stPg(st,r);return`<div class="q11s">${stT(st)}${st.n?` <small>${Math.min(st.n,Math.floor(st.v()-r.b))}/${st.n}</small>`:''}${st.hint&&!st.talk?`<br><small>${st.hint}</small>`:''}</div>${st.talk||st.fork||st.wait?'':`<div class="bar"><i style="width:${p*100}%;background:${q.main!==undefined?'var(--gold)':WHO[q.who][1]}"></i></div>`}${btn11(q,r)}`};
   const M=A.find(x=>x[0].main!==undefined);
-  if(M)h=`<h4>★ QUÊTE PRINCIPALE · ${M[1].s+1}/${M[0].steps.length}</h4><div class="q11n">${M[0].name}</div>${one(M)}`;
+  if(M)h=`<h4>★ QUÊTE PRINCIPALE · ${M[1].s+1}/${M[0].steps.length}</h4><div class="q11n">${M[0].name}</div>${qBloc(M)}`;
   else if(mq&&S.qDone[mq.id]&&CH[S.chapter+1])h=`<h4>★ QUÊTE PRINCIPALE ✔</h4><div class="q11n">${mq.name}</div><div class="q11s">Terminée. Il ne manque que l'argent.</div>`;
-  if(h&&CH[S.chapter+1])h+=`<div class="q11g">${gateHTML()}</div>`;
+  {const gm=gateMini();if(h&&gm)h+=`<div class="q11g">${gm}</div>`}
   g.style.display=h?'':'none';if(g._h!==h){g._h=h;g.innerHTML=h}
   const sd=A.filter(x=>x[0].main===undefined);$('#gMis').style.display=S.missions.length||sd.length?'':'none';
-  let k=sd.map(x=>`<div class="mi"><b style="color:${WHO[x[0].who][1]}">★ ${x[0].name}</b> <small>· ${x[1].s+1}/${x[0].steps.length}</small>${one(x)}</div>`).join('');
+  let k=sd.map(x=>`<div class="mi">${pinB('q:'+x[0].id)}<b style="color:${WHO[x[0].who][1]}">★ ${x[0].name}</b> <small>· ${x[1].s+1}/${x[0].steps.length}</small>${qBloc(x)}</div>`).join('');
   k+=S.missions.map((m,mn)=>{const d=MI[m.k],p=clamp(misProg(m),0,m.goal),f=d.f||Math.floor;
-    return`<div class="mi">${S.time>(T.mrT||0)?'<button class="rr" data-mr="'+mn+'" title="Changer cette mission (toutes les 3 min)">↻</button>':''}${d.txt(m.goal)}<br><small>${f(p)} / ${f(m.goal)}</small><div class="bar"><i style="width:${p/m.goal*100}%;background:var(--gold)"></i></div></div>`}).join('');
+    return`<div class="mi">${pinB('m:'+m.k)}${S.time>(T.mrT||0)?'<button class="rr" data-mr="'+mn+'" title="Changer cette mission (toutes les 3 min)">↻</button>':''}${d.txt(m.goal)}<br><small>${f(p)} / ${f(m.goal)}</small><div class="bar"><i style="width:${p/m.goal*100}%;background:var(--gold)"></i></div></div>`}).join('');
   const L0=$('#misList');if(L0._h!==k){L0._h=k;L0.innerHTML=k}
+  const mh=(sd.length?'🎯 QUÊTES ET MISSIONS · ':'🎯 MISSIONS · ')+(sd.length+S.missions.length);if($('#misH').textContent!==mh)$('#misH').textContent=mh;
 }
 function click11(e){const b=e.target.closest('[data-q11]');if(!b)return;e.preventDefault();e.stopPropagation();const [a,k]=b.dataset.q11.split(':');
   if(a==='go')q11Go(k);else if(a==='help')q11Help(k);else if(a==='take')q11Take(k);else if(a==='act'){const q=qById(k),r=S.v11.act[k];if(q&&r&&q.steps[r.s].act&&!T.raid&&!T.sp)q.steps[r.s].act[1]()}
   else if(a==='talk'){const t=talk11(k);if(!t||!idle())return;playScene('💬 '+WHO[k][3].toUpperCase(),t.l,{after:()=>{if(S.v11.talk[t.id])return;S.v11.talk[t.id]=1;aff(k,2);gainXp(15+5*S.chapter,'conversation');calc();s11Dirty()}})}
   else if(a==='sub'){S.v11.sub=k;sfx('tick')}else if(a==='eq')eq11(k);
   s11Dirty();if(T.tab==='story')renderStory(true)}
-for(const id of ['#gMain','#misList'])$(id).addEventListener('pointerdown',click11);
+for(const id of ['#gMain','#misList','#pinL'])$(id).addEventListener('pointerdown',click11);
 $('#list').addEventListener('click',e=>{if(T.tab==='story')click11(e)});
 /* ---- onglet HISTOIRE ---- */
 let s11Sig='';function s11Dirty(){s11Sig=''}

@@ -54,7 +54,7 @@ function drawV9(dt,now){
 function hitV9(x,y){if(hitResc(x,y))return true;if(T.cat&&T.cat.sleep&&Math.hypot(T.cat.x-x,T.cat.y-y)<30)return hitV8(T.cat.x,T.cat.y);return false}
 /* ---- « Précédemment dans FORGE… » et caisses accumulées hors ligne ---- */
 function previously(){const l=S.v9.th.slice(-3),last=l[l.length-1];if(!last)return;const q=last.l[last.l.length-1];
-  modal(`<h2 style="color:var(--cyan)">⏪ PRÉCÉDEMMENT DANS FORGE…</h2><div class="prev">${l.map(s=>`<div>▸ ${esc(s.t)}</div>`).join('')}</div><p style="font-style:italic">« ${esc(q[1])} »<br><small style="color:${(WHO[q[0]]||WHO.SYS)[1]}">— ${(WHO[q[0]]||WHO.SYS)[3]}</small></p><p style="font-size:11px">Chapitre ${S.chapter+1} · ${CH[S.chapter].title}</p><div class="row"><button class="bigbtn g" onclick="closeModal()">REPRENDRE</button></div>`)}
+  modal(`<h2 style="color:var(--cyan)">⏪ PRÉCÉDEMMENT DANS FORGE…</h2><div class="prev">${l.map(s=>`<div>▸ ${esc(s.t)}</div>`).join('')}</div><p style="font-style:italic">« ${esc(q[1])} »<br><small style="color:${(WHO[q[0]]||WHO.SYS)[1]}">— ${(WHO[q[0]]||WHO.SYS)[3]}</small></p><p style="font-size:12.5px">Chapitre ${S.chapter+1} · ${CH[S.chapter].title}</p><div class="row"><button class="bigbtn g" onclick="closeModal()">REPRENDRE</button></div>`)}
 /* ---- boucle V9 (une fois par seconde) ---- */
 function tickV9(){
   if(T.v9i===undefined){T.v9i=1;v9Backfill();T.s9n=S.time+15;if(S.v9.done.sept)WHO.SEPT[3]='ÉCHO (canal 7)';T.rainAt=S.time+rnd(60,240);

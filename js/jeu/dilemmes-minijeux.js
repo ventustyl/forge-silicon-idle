@@ -48,7 +48,7 @@ function miniOffer(k){
   if(!k){const pool=['route'];if(S.chapter>=4)pool.push('virus');if(S.chapter>=5)pool.push('thermal');const un=pool.filter(x=>S.mini[x]===undefined);const p=un.length?un:pool;k=p[Math.floor(Math.random()*p.length)]}
   const m=MINI[k],w=WHO[m.who];
   modal(`<div data-lock class="sc-por" style="--c:${w[1]};width:68px;height:68px;margin:0 auto 10px">${portrait(m.who)}</div><h2 style="color:${m.c}">${m.ic} INTERVENTION · ${m.n.toUpperCase()}</h2><p>${m.d}</p>
-  <p style="font-size:11px">Récompense selon ton score : jusqu'à <b style="color:var(--green)">${$f(miniCash(1))}</b> et un bonus de revenus.${S.mini[k]!==undefined?' Meilleur score : '+Math.round(S.mini[k]*100)+'%.':''}</p>
+  <p style="font-size:12.5px">Récompense selon ton score : jusqu'à <b style="color:var(--green)">${$f(miniCash(1))}</b> et un bonus de revenus.${S.mini[k]!==undefined?' Meilleur score : '+Math.round(S.mini[k]*100)+'%.':''}</p>
   <div class="row"><button class="bigbtn g" id="mgGo">JOUER</button><button class="bigbtn n" id="mgNo">PLUS TARD</button></div>`);sfx('event');
   $('#mgGo').onclick=()=>miniStart(k);$('#mgNo').onclick=()=>closeModal();
 }

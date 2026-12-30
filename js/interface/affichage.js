@@ -2,8 +2,21 @@
 'use strict';
 /* ================= UI ================= */
 let lastSig='';
-function dot(t,on){const b=document.querySelector(`.tab[data-t=${t}] .dot`);if(b)b.classList.toggle('on',!!on)}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{T.tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));dot(T.tab,0);$('#modeBar').style.display=T.tab==='hw'?'':'none';renderShop(true);sfx('tick')});
+// Point rouge = une action attend le joueur (HISTOIRE, R&D, TALENTS : voir pastilles ; MONDE : moteur.js).
+// Dans COLLECTION, une simple marque discrète signale du nouveau.
+const SOUS=['ach','codex','log','arc'];
+function dot(t,on){if(T.vu[t]){if(!on)T.vu[t]=null;return}const b=document.querySelector(`.tab[data-t=${t}] .dot`);if(b)b.classList.toggle('on',!!on)}
+T.vu={story:new Set(),tal:new Set(),rd:new Set()};
+function pastilles(){
+  const n=ptsFree(),A={
+    story:[...act11().filter(([q,r])=>q.steps[r.s].talk||q.steps[r.s].fork).map(([q,r])=>q.id+r.s),...side11().filter(q=>avail11(q)&&S.v11.off[q.id]).map(q=>q.id)],
+    tal:n>0&&TAL.some(talCan)?Array.from({length:Math.min(n,99)},(_,k)=>k):[],
+    rd:RD.some(r=>R(r.id)<r.max&&!rdReq(r)&&S.wafers>=rdCost(r))?['w']:[]};
+  for(const t in A){const vu=T.vu[t],ici=T.tab===t||!vu; // onglet ouvert, ou vu à l'instant
+    T.vu[t]=new Set(ici?A[t]:A[t].filter(x=>vu.has(x)));
+    document.querySelector(`.tab[data-t=${t}] .dot`).classList.toggle('on',A[t].some(x=>!T.vu[t].has(x)))}
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{let t=b.dataset.t;if(t==='col')t=S.v12.col==='arc'&&!Object.keys(S.arc).length?'ach':S.v12.col;const sous=SOUS.includes(t);if(sous)S.v12.col=t;T.tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t||sous&&x.dataset.t==='col'));$('#sousTabs').style.display=sous?'':'none';dot(t,0);if(T.vu[t]!==undefined)pastilles();$('#modeBar').style.display=T.tab==='hw'?'':'none';renderShop(true);sfx('tick')});
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{S.mode=+b.dataset.m;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b));renderShop(true)});
 document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',+x.dataset.m===S.mode));
 
@@ -17,13 +30,8 @@ function hwItems(){
 }
 // onboarding: highlight the one card a new player should buy next (only during the first steps)
 function guideTarget(){
-  if(S.tapeouts||S.syn||S.clicks<3)return null;
-  if(S.cl[0].cores<2)return 'cores:0';
-  if(S.lv.uplink<1)return 'uplink:0';
-  if(S.cl[0].clock<1)return 'clock:0';
-  if(S.chapter>=1&&S.lv.cooling<1)return 'cooling:0';
-  if(S.chapter>=1&&S.lv.psu<1)return 'psu:0';
-  return null;
+  const r=S.v11.act.m0;if(S.tapeouts||S.syn||S.clicks<3)return null;
+  return(r?r.s<2:!S.qDone.m0)&&totCores()<2?'cores:0':null; // la première quête demande un 2e cœur ; ensuite, seul MEILLEUR ACHAT conseille
 }
 function renderShop(force){
   if(T.tab==='world'){renderWorld(force);return}if(T.tab==='story'){renderStory(force);return}
@@ -44,7 +52,7 @@ function renderShop(force){
       const w=waferGain();
       if(S.chapter>=6||S.syn){const sg=synGain();
         h+=`<div class="prest syn"><h3>✦ ÉVEIL</h3><p>NEURON se réécrit lui-même. Wafers, tape-outs, R&D et matériel repartent de zéro.<br>Gain : <b style="color:#ff4d9e">${sg} Synapses</b> (1 par √(wafers à vie / 1000))<br>Synapses : ${S.syn} → revenus x${1+S.syn}</p>
-        <div style="font-size:10px;text-align:left;margin:0 0 10px;line-height:1.7">${SYN.map(([n,t])=>`<div style="color:${S.syn>=n?'#ff4d9e':'var(--dim)'}">${S.syn>=n?'✔':'○'} ${n} ✦ — ${t}</div>`).join('')}</div>
+        <div style="font-size:12px;text-align:left;margin:0 0 10px;line-height:1.7">${SYN.map(([n,t])=>`<div style="color:${S.syn>=n?'#ff4d9e':'var(--dim)'}">${S.syn>=n?'✔':'○'} ${n} ✦ — ${t}</div>`).join('')}</div>
         <button class="bigbtn p" id="bAwake" ${sg<1?'disabled':''}>S'ÉVEILLER (+${sg} ✦)</button></div>`}
       h+=`<div class="prest"><h3>◈ TAPE-OUT</h3><p>Repars de zéro avec une nouvelle génération de puce.<br>Gain actuel : <b style="color:var(--violet)">${w} wafers</b> · prochain à ${$f(((w+1)**2)*1e6)} gagnés ce run.<br>Wafers à vie : ${S.waferLife} → +${S.waferLife*5}% revenus</p><button class="bigbtn" id="bTape" ${w<1?'disabled':''}>GRAVER (+${w} ◈)</button></div><div class="section">RECHERCHE · ${S.wafers} ◈ DISPONIBLES</div>`+rdTree();
       BR.forEach(([bn,bc],b)=>{
@@ -52,7 +60,7 @@ function renderShop(force){
         for(const r of RD.filter(x=>x.b===b)){
           const l=R(r.id),mx=l>=r.max,c=rdCost(r),q=!mx&&rdReq(r);
           h+=`<div class="card wafer ${q?'req':''}" data-r="${r.id}"><div class="ic">${q?'🔒':r.ic}</div><div><div class="t">${r.name} <span style="color:var(--dim)">${l}/${r.max}</span></div><div class="d">${q?'Requiert '+q.name+' niv. 2':r.d}</div></div>
-          <button class="buy ${mx?'max':q?'':S.wafers>=c?'ok':''}">${mx?(r.id==='autobuy'?(S.autoOn?'ACTIF':'PAUSE'):'MAX'):q?'VERROUILLÉ':c+' ◈'}</button></div>`;
+          <button class="buy ${mx?'max':q?'':S.wafers>=c?'ok':''}">${mx?(r.id==='autobuy'?'RÉGLER':'MAX'):q?'VERROUILLÉ':c+' ◈'}</button></div>`;
         }
         h+='</div>';
       });
@@ -87,9 +95,9 @@ function renderShop(force){
     });
     calc();
     for(const {el,u,i,mx,g,c} of rows){
-      const b=batch(u,i),btn=el.lastElementChild,isBest=best&&best.el===el;
-      el.classList.toggle('best',isBest);el.classList.toggle('guide',el.dataset.k===guide);
-      el.querySelector('.e').innerHTML=mx?'<b>MAX</b>':u.eff(i)+msTag(u)+`<span class="roi">${isBest?'<span class="best-tag">★ MEILLEUR ACHAT</span> ':''}${g>0?'+'+$f(g)+'/s · rentable en '+dur(c/g):'pas un goulot en ce moment'}${!mx&&b.cost>S.money&&T.rate>0?' · ⏳ '+dur((b.cost-S.money)/T.rate):''}</span>`;
+      const b=batch(u,i),btn=el.lastElementChild,isG=el.dataset.k===guide,isBest=!guide&&best&&best.el===el;
+      el.classList.toggle('best',isBest);el.classList.toggle('guide',isG);
+      el.querySelector('.e').innerHTML=mx?'<b>MAX</b>':u.eff(i)+msTag(u)+`<span class="roi">${isG?'<span class="best-tag">★ À ACHETER POUR LA QUÊTE</span> ':isBest?'<span class="best-tag">★ MEILLEUR ACHAT</span> ':''}${g>0?'+'+$f(g)+'/s · rentable en '+dur(c/g):isG?'il servira dès que la demande montera':'pas utile pour l\'instant'}${!mx&&b.cost>S.money&&T.rate>0?' · ⏳ '+dur((b.cost-S.money)/T.rate):''}</span>`;
       btn.className='buy '+(mx?'max':b.cost<=S.money?'ok':'');btn.style.setProperty('--pg',mx?1:clamp(S.money/b.cost,0,1));
       btn.textContent=mx?'MAX':(b.n>1?'x'+b.n+' ':'')+$f(b.cost);
     }
@@ -105,7 +113,7 @@ $('#list').addEventListener('click',e=>{
     if(u.id==='cluster'&&S.chapter>=u.ch&&upLvl(u,0)<u.max&&batch(u,0).cost<=S.money){chooseType(u);return}
     if(S.chapter>=u.ch){if(buy(u,+i)){const el=$('#list').querySelector(`[data-k="${c.dataset.k}"]`);if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}else sfx('no')}}
   if(c.dataset.r){const r=RD.find(x=>x.id===c.dataset.r),c2=rdCost(r);
-    if(R(r.id)>=r.max){if(r.id==='autobuy'){S.autoOn=!S.autoOn;renderShop(true)}return}
+    if(R(r.id)>=r.max){if(r.id==='autobuy')autoReglages();return}
     if(rdReq(r)){sfx('no');return}
     if(S.wafers>=c2){S.wafers-=c2;S.res[r.id]=R(r.id)+1;sfx('buy');calc();renderShop(true)}else sfx('no')}
 });
@@ -140,7 +148,7 @@ function renderHUD(){
   $('#sBuf').textContent=(T.dropping>0?'⚠ DÉBORDE · ':'')+'max '+fmt(D.buffer)+' tok';$('#gBuf').classList.toggle('hot',T.dropping>0);
   const bott=D.inRate>D.cap*1.02?'<span style="color:var(--orange)">CAPACITÉ</span> → cœurs/horloge':'<span style="color:var(--cyan)">DEMANDE</span> → uplink/tokenizer';
   $('#bottleneck').innerHTML=`<span class="k">Demande</span> ${fmt(D.inRate)} tok/s<br><span class="k">Capacité</span> ${fmt(D.cap)} tok/s<br>${mo?'':`<span class="k">Charge</span> ${Math.round(T.util*100)}%<br>`}<span class="k">Goulot</span> ${bott}`+(D.syn.length?'<br><span class="k">Synergies</span> '+D.syn.map(s=>`<b title="${s.d}" style="color:var(--gold)">${s.n}</b>`).join(', '):'');
-  renderBuffs();renderSkills();renderMissions();renderRpg();renderCho();renderV8();ambTick();
+  renderBuffs();renderSkills();renderMissions();renderRpg();renderCho();renderV8();renderTodo();renderAuto();ambTick();
   const st=$('#stage');st.classList.toggle('frenzy',buff('income')>1);st.classList.toggle('od',buff('clock')>1);
 }
 

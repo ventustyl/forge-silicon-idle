@@ -2,6 +2,19 @@
 
 La version la plus récente est en haut. La numérotation repart de la V1 avec le jeu en fichiers séparés.
 
+## V12 — 30 décembre 2026
+
+- Scène dégagée : compétences dans une barre sous la puce, messages dans leur propre cadre, plus de textes superposés dans le moniteur.
+- Panneau « À faire » : quête principale et deux objectifs en haut (📌 pour choisir les tiens), le reste dans des volets.
+- Succès, codex, journal et archives regroupés dans COLLECTION. Un point rouge signale une action à faire.
+- Textes plus grands et plus contrastés ; un seul conseil d'achat à la fois en début de partie.
+- Autoscaler réglable : le moins cher ou le plus rentable, budget maximum, priorités.
+
+## V11 — 30 décembre 2026
+
+- Dialogues plus posés : le texte s'écrit plus lentement, respire à la ponctuation, et chaque personnage a son débit. Fondu entre deux personnages, à l'ouverture et à la fermeture d'une scène.
+- Un clic affiche toujours la réplique entière. Vitesse réglable dans ⚙ Options, « Texte des scènes » (RAPIDE = l'ancienne vitesse).
+
 ## V10 — 29 décembre 2026
 
 - Frein aux autoclickers : 15 clics comptés par seconde au maximum, et une cadence de robot perd combo, critiques et PARFAITS tant qu'elle dure. Maintenir Espace n'est pas concerné.

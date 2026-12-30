@@ -12,7 +12,7 @@ function checkStory(){
   pendingChoice();tickGlitch();tickBeats();
   // contextual tips
   const tip=(f,w,t)=>{if(!S.flags['t_'+f]){S.flags['t_'+f]=1;say(w,t)}};
-  if(S.life>=8)tip('skill','MAYA',"Astuce : la compétence ⚡ OVERDRIVE à gauche de la puce (touche 1) booste la vitesse 12s. Attention à la chaleur !");
+  if(S.life>=8)tip('skill','MAYA',"Astuce : la compétence ⚡ OVERDRIVE sous la puce (touche 1) booste la vitesse 12s. Attention à la chaleur !");
   if(T.ct)tip('ct','MAYA',"Un client propose un CONTRAT (panneau de gauche). Remplis-le à temps pour un gros bonus.");
   if(T.temp>82)tip('hot','BRUNO',"Ça bride ! Je te l'avais dit. Prends du REFROIDISSEMENT, ou arrête de pousser l'horloge.");
   if(D.brown<.99)tip('brown','BRUNO',"Brownout ! On tire plus de watts que l'alim n'en fournit. Upgrade l'ALIMENTATION avant que je perde mes sourcils.");

@@ -38,7 +38,7 @@ function dqTick(){const q=S.v8.dq;if(!q)return;q.l.forEach(x=>{const d=DQ.find(d
     banner('DÉFI DU JOUR RÉUSSI','#ffd84d');sfx('ach');burst(W/2,H*.4,40,'#ffd84d');note('☀','Défi du jour : '+d[1].replace('{g}',x.goal));
     if(q.l.every(y=>y.done)){toast('☀ LES 3 DÉFIS DU JOUR !','Caisse de matériel garantie rare ou mieux','#ffd84d');setTimeout(()=>openCrate(1),1500)}})}
 function dqRender(){const q=S.v8.dq,g=$('#gDay');if(!q||S.life<50){g.style.display='none';return}g.style.display='';
-  const rows=q.l.map(x=>{const d=DQ.find(d=>d[0]===x.k);if(!d)return'';const v=Math.min(x.goal,Math.max(0,d[3]()-x.base));return`<div class="mi">${x.done?'✔ ':!q.rr?'<button class="rr" data-dr="'+x.k+'" title="Changer ce défi (une fois par jour)">↻</button>':''}${d[1].replace('{g}',x.goal)} <small>${Math.floor(v)}/${x.goal}</small><div class="bar"><i style="width:${v/x.goal*100}%;background:var(--gold)"></i></div></div>`}).join('')+v9Week();
+  const rows=q.l.map(x=>{const d=DQ.find(d=>d[0]===x.k);if(!d)return'';const v=Math.min(x.goal,Math.max(0,d[3]()-x.base));return`<div class="mi">${x.done?'✔ ':pinB('d:'+x.k)}${x.done?'':!q.rr?'<button class="rr" data-dr="'+x.k+'" title="Changer ce défi (une fois par jour)">↻</button>':''}${d[1].replace('{g}',x.goal)} <small>${Math.floor(v)}/${x.goal}</small><div class="bar"><i style="width:${v/x.goal*100}%;background:var(--gold)"></i></div></div>`}).join('')+v9Week();
   if(g.dataset.sig!==rows){g.dataset.sig=rows;$('#dayL').innerHTML=rows;$('#dayH').textContent='☀ DÉFIS DU JOUR · '+q.l.filter(x=>x.done).length+'/3'}}
 /* ---- #14 caisses de matériel ---- */
 function spawnCrate(){const st=$('#stage'),el=document.createElement('div');el.className='orb crate';el.textContent='📦';el.style.setProperty('--c','#ffd84d');

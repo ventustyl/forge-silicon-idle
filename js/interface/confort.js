@@ -14,7 +14,7 @@ function bestBuy(){
   for(const [u,i] of hwItems()){if(S.chapter<u.ch||u.id==='cluster'||upLvl(u,i)>=(u.max??1e9))continue;const c=upCost(u,i,upLvl(u,i));if(c>S.money)continue;const g=gainOf(u,i,base);const sc=g>0?g/c:-c;if(!best||sc>best[2])best=[u,i,sc]}
   calc();if(!best){sfx('no');return}const m=S.mode;S.mode=1;buy(best[0],best[1]);S.mode=m;floats.push({x:W/2,y:H*.15,t:'⌨ '+best[0].name,life:.8,c:'#3dffa0',s:12});
 }
-const TABS=()=>[...document.querySelectorAll('.tab')].filter(t=>t.style.display!=='none');
+const TABS=()=>[...document.querySelectorAll('.tabs:not(.sous) .tab')].filter(t=>t.style.display!=='none');
 function shortcut(e){
   const k=e.key.toLowerCase();
   if(k==='escape'){if(SC&&!SC.waiting)$('#scSkip').click();else closeModal();return true}

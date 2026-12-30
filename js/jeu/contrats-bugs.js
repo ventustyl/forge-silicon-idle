@@ -26,8 +26,8 @@ function tickContract(dt){
     if(!T.offers&&S.life>=20&&S.time>=T.nextCt)newOffers();
     if(T.offers&&S.time>T.offerUntil){T.offers=null;T.nextCt=S.time+rnd(15,25)}
     $('#gCt').style.display=T.offers?'':'none';
-    if(T.offers){$('#ctTxt').textContent='Choisis un contrat';$('#bCt').style.width=clamp((T.offerUntil-S.time)/30*100,0,100)+'%';$('#sCt').textContent='Les offres expirent dans '+Math.ceil(T.offerUntil-S.time)+'s';
-      const sig=T.offers.map(o=>o.txt).join();if($('#ctOff').dataset.sig!==sig){$('#ctOff').dataset.sig=sig;$('#ctOff').innerHTML=T.offers.map((o,n)=>{const d=CT_DIFF[o.d];return`<button class="offer" data-o="${n}" style="--c:${d[3]}"><b>${d[0]}</b> · ${o.txt}<small>récompense ${$f(ctReward()*d[2])}</small></button>`}).join('')}}
+    if(T.offers){$('#ctTxt').textContent='';$('#bCt').style.width=clamp((T.offerUntil-S.time)/30*100,0,100)+'%';$('#sCt').textContent='Choisis avant '+Math.ceil(T.offerUntil-S.time)+'s';
+      const sig=T.offers.map(o=>o.txt).join();if($('#ctOff').dataset.sig!==sig){$('#ctOff').dataset.sig=sig;$('#ctOff').innerHTML=T.offers.map((o,n)=>{const d=CT_DIFF[o.d];return`<button class="offer" data-o="${n}" style="--c:${d[3]}"><b>${d[0]}</b> · ${o.txt}<small>+${$f(ctReward()*d[2])}</small></button>`}).join('')}}
     return}
   if($('#ctOff').dataset.sig){$('#ctOff').innerHTML='';$('#ctOff').dataset.sig=''}
   const c=T.ct;c.tick&&c.tick(dt);c.t-=dt;const v=c.val();

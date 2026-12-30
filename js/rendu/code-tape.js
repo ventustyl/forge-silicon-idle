@@ -113,7 +113,7 @@ const CT_KW=/^(?:function|const|let|return|for|of|in|if|while|export|async|await
 const CT_RE=/(\/\/.*|#(?=\s).*|^\s*;.*|^\*\s.*|--\s.*)|("[^"]*"?)|(#?[A-Za-z_]\w*)(?=(\()?)|(0x[0-9a-f]+|\d[\d.]*)|(\s+)|([^\w\s"]+?)/g;
 function ctColors(s){ // découpe une ligne en [texte, couleur]
   const o=[];for(const m of s.matchAll(CT_RE))o.push([m[0],m[1]?'#7f979f':m[2]?'#ffc46b':m[3]?(CT_KW.test(m[3])||m[3][0]==='#'?'#c3a3ff':m[4]?'#5fdcff':'#dcebee'):m[5]?'#ff9f7a':'#93aab2']);return o}
-const CT={file:'',src:[],rep:[],lines:[],cur:'',wait:.8,first:1,a:0,typo:0,end:0,last:-1,bag:[],sk:0,skAt:0};
+const CT={file:'',src:[],rep:[],lines:[],cur:'',wait:.8,first:1,a:0,typo:0,end:0,last:-1,bag:[]};
 function ctNext(){// tirage sans remise : tous les extraits passent avant qu'un seul ne revienne
   if(!CT.bag.length){CT.bag=CODE_SRC.map((_,i)=>i);for(let i=CT.bag.length-1;i>0;i--){const j=ctN(0,i);[CT.bag[i],CT.bag[j]]=[CT.bag[j],CT.bag[i]]}
     if(CT.bag[CT.bag.length-1]===CT.last)CT.bag.reverse()}
@@ -130,9 +130,8 @@ function ctStep(){ // une frappe ; renvoie le délai avant la suivante
   CT.cur+=ch;return /[\s,;(){}]/.test(ch)?.05+ctR()*.1:.022+ctR()*.055}
 function drawCode(dt,now){
   if(W<600||!L.dies||!L.dies[0])return;
-  if(now>CT.skAt){CT.skAt=now+1000;CT.sk=$('#skills').offsetHeight} // hauteur des compétences, juste en dessous
   // à gauche de la puce s'il y a la place, sinon dans la bande au-dessus des puces
-  const d=L.dies[0],x=12,y=12,side=d.x-24-x>=140,w=Math.min(350,(side?d.x-24:W/2-120)-x),sk=H/2-CT.sk/2-14,bot=side?sk:Math.min(sk,d.y-24),lh=15,hd=24;
+  const d=L.dies[0],x=12,y=12,side=d.x-24-x>=140,w=Math.min(350,(side?d.x-24:W/2-120)-x),sk=H*.5,bot=side?sk:Math.min(sk,d.y-24),lh=15,hd=24;
   const rows=Math.min(13,Math.floor((bot-y-hd-10)/lh));if(w<140||rows<3)return;const nar=w<230; // étroit : sans numéros de ligne
   if(!CT.file)ctNext();
   // chaque clic ou frappe du joueur accélère la saisie

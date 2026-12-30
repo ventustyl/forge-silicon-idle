@@ -3,38 +3,38 @@
 /* ===== V10 : LE MONDE ===== */
 .w10top{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:-10px;z-index:2;background:var(--panel,#0b1114);padding:6px 0 4px}
 .w10r{flex:1 1 70px;min-width:70px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:4px 7px;background:#081014}
-.w10r b{display:block;font-size:12px;color:var(--c);white-space:nowrap}
-.w10r small{font-size:9px;color:var(--dim)}
-.w10grid{flex:1 1 100%;font-size:9px;letter-spacing:.06em;color:var(--dim);padding:2px 2px}
+.w10r b{display:block;font-size:13px;color:var(--c);white-space:nowrap}
+.w10r small{font-size:11.5px;color:var(--dim)}
+.w10grid{flex:1 1 100%;font-size:11.5px;letter-spacing:.06em;color:var(--dim);padding:2px 2px}
 .w10grid.low{color:var(--red);animation:w10blink 1s infinite}
 @keyframes w10blink{50%{opacity:.55}}
 .w10subs{display:flex;gap:4px;flex-wrap:wrap}
-.w10subs button{flex:1;padding:6px 4px;font-size:10px;font-weight:800;letter-spacing:.1em;border-radius:6px;background:#0a1013;border:1px solid var(--line);color:var(--dim)}
+.w10subs button{flex:1;padding:6px 4px;font-size:12px;font-weight:800;letter-spacing:.1em;border-radius:6px;background:#0a1013;border:1px solid var(--line);color:var(--dim)}
 .w10subs button.on{color:var(--gold);border-color:var(--gold)}
 .w10card{flex:none;display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 .w10card .ic{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:18px;background:#0a1013;border:1px solid var(--line)}
-.w10card .t{font-size:12px;font-weight:800;letter-spacing:.06em}
-.w10card .d{font-size:10px;color:var(--dim);margin-top:2px;line-height:1.5}
-.w10card .e{font-size:11px;margin-top:3px;line-height:1.5}
+.w10card .t{font-size:13px;font-weight:800;letter-spacing:.06em}
+.w10card .d{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.5}
+.w10card .e{font-size:12.5px;margin-top:3px;line-height:1.5}
 .w10card.locked{opacity:.5}
 .w10card.done{border-color:#1f5a3c}
 .w10card.fac{border-left:3px solid var(--c)}
 .w10card.flash{animation:cflash .5s}
 .w10por{overflow:hidden;padding:0}.w10por svg{width:38px;height:38px}
 .w10b{display:flex;flex-direction:column;gap:4px}
-.buy.sm{min-width:0;padding:4px 6px;font-size:10px}
+.buy.sm{min-width:0;padding:4px 6px;font-size:12px}
 .w10techs{flex:none;display:flex;flex-wrap:wrap;gap:5px;margin:-3px 0 4px 10px}
 .w10t{flex:1 1 130px;text-align:left;padding:5px 7px;border-radius:7px;background:#0a1013;border:1px dashed var(--line);color:var(--txt)}
-.w10t b{display:block;font-size:10px}.w10t small{font-size:9px;color:var(--dim)}
+.w10t b{display:block;font-size:12px}.w10t small{font-size:11.5px;color:var(--dim)}
 .w10t.ok{border:1px solid var(--gold);box-shadow:0 0 10px rgba(255,216,77,.2);cursor:pointer}
 .w10t.own{border-style:solid;border-color:#1f5a3c;opacity:.75}
 .w10t.lock{opacity:.5}
-.w10hint{font-size:10px;color:var(--dim);text-align:center;padding:4px 6px;line-height:1.5}
+.w10hint{font-size:12px;color:var(--dim);text-align:center;padding:4px 6px;line-height:1.5}
 .w10map{flex:none;display:block;width:100%;height:auto;aspect-ratio:320/140;background:#05090c;border:1px solid var(--line);border-radius:10px}
 .w10pin{cursor:pointer}
 .w10pg{height:5px;background:#0a1013;border-radius:3px;overflow:hidden;margin-top:5px;flex:1}
 .w10pg i{display:block;height:100%;background:var(--gold);transition:width .3s}
-.w10pj{display:flex;align-items:center;gap:6px;font-size:10px}.w10pj .w10pg{margin-top:0}.w10pj small{min-width:88px;text-align:right;color:var(--dim)}
+.w10pj{display:flex;align-items:center;gap:6px;font-size:12px}.w10pj .w10pg{margin-top:0}.w10pj small{min-width:88px;text-align:right;color:var(--dim)}
 .w10rep{position:relative;height:12px;background:#0a1013;border-radius:6px;overflow:hidden;margin:4px 0}
-.w10rep i{display:block;height:100%;opacity:.8}.w10rep span{position:absolute;inset:0;font-size:9px;text-align:center;line-height:12px;color:#fff;text-shadow:0 0 3px #000}
+.w10rep i{display:block;height:100%;opacity:.8}.w10rep span{position:absolute;inset:0;font-size:11.5px;text-align:center;line-height:12px;color:#fff;text-shadow:0 0 3px #000}
 @media (max-width:600px){.w10card{grid-template-columns:32px 1fr auto;gap:7px}.w10card .ic{width:32px;height:32px}.w10t{flex-basis:100%}}

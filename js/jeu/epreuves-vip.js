@@ -5,7 +5,7 @@ const spR=k=>(S.sp&&S.sp[k])||0;
 const MSU={uplink:'demande',psu:'alimentation',cooling:'refroidissement',memory:'tampon',billing:'prix'};
 const msN=l=>(l>=10)+(l>=25)+(l>=50)+(l>=100)+(l>=150)+(l>=200);
 const msNext=l=>[10,25,50,100,150,200].find(x=>x>l);
-function msTag(u){if(!MSU[u.id])return'';const l=S.lv[u.id],n=msNext(l);return n?` <span style="color:var(--gold);font-size:10px">· palier ×${u.id==='billing'?'1.5':'2'} au niv. ${n}</span>`:''}
+function msTag(u){if(!MSU[u.id])return'';const l=S.lv[u.id],n=msNext(l);return n?` <span style="color:var(--gold);font-size:12px">· palier ×${u.id==='billing'?'1.5':'2'} au niv. ${n}</span>`:''}
 function msCheck(id,before){if(!MSU[id])return;const a=msN(before),b=msN(S.lv[id]);if(b>a){banner('PALIER '+UP.find(x=>x.id===id).name+' · '+MSU[id].toUpperCase()+(id==='billing'?' ×1.5':' ×2'),'#ffd84d');sfx('ach');confetti();note('★','Palier atteint : '+UP.find(x=>x.id===id).name+' niv. '+S.lv[id])}}
 
 /* ---- set pieces: one scripted, interactive challenge per place; replayable later as short random events ---- */
@@ -48,7 +48,7 @@ const SPD={
   draw(s,now){const p=SPD.blackout.pos();cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(0,0,W,H);cx.save();cx.translate(p.x,p.y);
    cx.strokeStyle='#1d2a30';cx.lineWidth=8;cx.beginPath();cx.arc(0,0,42,0,7);cx.stroke();cx.strokeStyle=s.c>=55?'#3dffa0':'#ff4d5e';cx.beginPath();cx.arc(0,0,42,-Math.PI/2,-Math.PI/2+s.c/100*Math.PI*2);cx.stroke();
    cx.rotate(s.rot);cx.fillStyle='#1a1206';cx.beginPath();cx.arc(0,0,30,0,7);cx.fill();cx.strokeStyle='#ffae3d';cx.lineWidth=3;cx.stroke();for(let k=0;k<6;k++){cx.rotate(Math.PI/3);cx.fillStyle='#ffae3d';cx.fillRect(-3,-30,6,10)}cx.fillRect(-2,0,4,22);cx.beginPath();cx.arc(0,22,5,0,7);cx.fill();cx.restore();
-   cx.font='800 10px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#ffae3d';cx.fillText('⚙ TAPE ICI',p.x,p.y+60)}},
+   cx.font='800 11px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#ffae3d';cx.fillText('⚙ TAPE ICI',p.x,p.y+60)}},
  meteor:{ch:5,at:3e12,dur:30,who:'BRUNO',c:'#ff8c3d',title:'Les micrométéorites',goal:'Clique sur les cailloux ☄ avant qu\'ils percutent un die',perk:'vitesse +15%',
   intro:[['BRUNO',"Alerte : essaim de micrométéorites droit sur FORGE-1 !"],['MAYA',"Clique sur chaque caillou ☄ avant qu'il touche un die. Chaque impact peut griller un cœur."]],
   win:[['BRUNO',"Zéro impact. Je vais peindre des petits cailloux sur la coque, comme les pilotes de chasse."]],lose:[['BRUNO',"La coque ressemble à du gruyère. Je sors avec la soudeuse. Oui, dans l'espace."]],
@@ -86,9 +86,9 @@ function drawSP(dt,now){
   const s=T.sp;if(!s)return;const d=SPD[s.k];d.draw(s,now);
   const bw=Math.min(300,W*.7),bx=W/2-bw/2,by=H*.62-6,f=clamp(1-s.t/s.dur,0,1),r=spScore(s);
   rr(bx-8,by-20,bw+16,40,8);cx.fillStyle='rgba(5,8,10,.85)';cx.fill();cx.strokeStyle=d.c;cx.lineWidth=1.5;cx.stroke();
-  cx.font='800 10px JetBrains Mono';cx.textAlign='left';cx.fillStyle=d.c;cx.fillText('⚡ '+d.title.toUpperCase(),bx,by-7);cx.textAlign='right';cx.fillStyle='#cfe3e6';cx.fillText(Math.ceil(s.dur-s.t)+'s · '+Math.round(r*100)+'%',bx+bw,by-7);
+  cx.font='800 11px JetBrains Mono';cx.textAlign='left';cx.fillStyle=d.c;cx.fillText('⚡ '+d.title.toUpperCase(),bx,by-7);cx.textAlign='right';cx.fillStyle='#cfe3e6';cx.fillText(Math.ceil(s.dur-s.t)+'s · '+Math.round(r*100)+'%',bx+bw,by-7);
   cx.fillStyle='#111b1f';cx.fillRect(bx,by,bw,5);cx.fillStyle=d.c;cx.fillRect(bx,by,bw*f,5);cx.fillStyle=r>=.6?'#3dffa0':'#ff4d5e';cx.fillRect(bx,by+8,bw*r,3);
-  cx.font='600 9px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#9fb4b8';cx.fillText(d.goal,W/2,by+24);
+  cx.font='600 11px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#9fb4b8';cx.fillText(d.goal,W/2,by+24);
 }
 function tickSPstory(){ // once per second: start the place's scripted challenge when its moment comes
   if(T.sp||T.raid||!idle()||S.time<(T.spNext||0))return;
@@ -107,5 +107,5 @@ function hitVip(x,y){const v=T.vip;if(!v||Math.hypot(v.x-x,v.y-y)>28)return fals
   floats.push({x,y:y-18,t:'📨 VIP +'+$f(g),life:1.2,c:'#ffd84d',s:15});burst(x,y,24,'#ffd84d');sfx('event');say('SYS',`📨 Requête VIP de <b>${v.q[0]}</b> : ${v.q[1]}`);
   if(!S.flags.t_vip){S.flags.t_vip=1;say('MAYA',"Les requêtes VIP ◆ traversent le circuit de temps en temps. Attrape-les : elles paient bien… et elles sont souvent drôles.")}return true}
 function drawVip(now){const v=T.vip;if(!v)return;cx.save();cx.translate(v.x,v.y);const p=1+.12*Math.sin(now/120);cx.scale(p,p);cx.shadowColor='#ffd84d';cx.shadowBlur=20;
-  rr(-24,-11,48,22,11);cx.fillStyle='#2a1f04';cx.fill();cx.strokeStyle='#ffd84d';cx.lineWidth=2;cx.stroke();cx.shadowBlur=0;cx.font='800 10px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#ffd84d';cx.fillText('◆ VIP',0,4);cx.restore()}
+  rr(-24,-11,48,22,11);cx.fillStyle='#2a1f04';cx.fill();cx.strokeStyle='#ffd84d';cx.lineWidth=2;cx.stroke();cx.shadowBlur=0;cx.font='800 11px JetBrains Mono';cx.textAlign='center';cx.fillStyle='#ffd84d';cx.fillText('◆ VIP',0,4);cx.restore()}
 

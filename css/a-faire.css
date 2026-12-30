@@ -1,0 +1,63 @@
+/* a-faire.css — colonne de gauche (À faire, messages), barre de compétences, onglets groupés, Autoscaler */
+
+/* ---- colonne de gauche : les messages ont leur place, ils ne couvrent plus rien ---- */
+#gauche{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+#sys{flex:1;min-height:0}
+#todo{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#todo h3{font:700 13px var(--head);letter-spacing:.16em;color:var(--green);padding:9px 12px 7px}
+#todo .g{border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+#todo #gMain{background:linear-gradient(180deg,#14120a,transparent)}
+#todo h4{letter-spacing:.1em}
+.mi{font-size:12.5px;line-height:1.4}.mi+.mi{margin-top:9px}.mi small{color:var(--dim)}
+.mi::after{content:'';display:block;clear:both}
+.pn{float:right;margin-left:6px;width:24px;height:24px;border-radius:6px;font-size:12px;opacity:.35;filter:grayscale(1)}
+.pn:hover{opacity:1;background:var(--panel2)}.pn.on{opacity:1;filter:none}
+.obj::after{content:'';display:block;clear:both}
+.rep-h{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:24px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#a9bfc3;text-align:left}
+.rep-h i{font-style:normal;transition:rotate .15s}.rep-h:hover{color:var(--txt)}
+#todo .repli{padding:5px 12px}#todo .repli.ouvert{padding-bottom:10px}
+.repli>div{display:none}.repli.ouvert>div{display:block;margin-top:5px}.repli.ouvert .rep-h i{rotate:180deg}
+.rep-h:focus-visible,.pn:focus-visible,#autoBar button:focus-visible,.au-p button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#msgs{flex:0 0 clamp(120px,24vh,230px);position:relative;border:1px solid var(--line);border-radius:10px;background:#070c0e;overflow:hidden}
+#msgs:has(#feed:empty)::before{content:'Les messages s\'affichent ici.';position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--dim)}
+#feed{position:absolute;inset:auto 0 0 0;width:auto;padding:6px;gap:6px}
+#feed .msg{flex:none;max-height:calc(clamp(120px,24vh,230px) - 14px);overflow:auto;padding:8px 10px;box-shadow:none}
+
+/* ---- compétences : une barre sous la scène ---- */
+#stage{display:flex;flex-direction:column;--sk:58px}
+#cv{flex:1;min-height:0;height:0}
+#skills{position:relative;left:auto;top:auto;bottom:auto;translate:none;flex:0 0 var(--sk);flex-direction:row;align-items:center;justify-content:center;gap:16px;background:var(--panel);border-top:1px solid var(--line);cursor:default}
+.sk{width:42px;height:42px;font-size:18px}
+#ticker{bottom:var(--sk)}#hintClick{bottom:calc(var(--sk) + 50px);white-space:nowrap}
+
+/* ---- onglets ---- */
+.tabs:not(.sous) .tab{flex:1 1 auto;font-size:12px;padding:11px 3px;letter-spacing:0}
+.tab .dot{top:4px;right:1px}
+.sous{background:#080e10}.sous .tab{flex:1;font-size:12px;letter-spacing:0;padding:8px 2px}
+.sous .dot{background:var(--cyan);width:5px;height:5px}
+
+/* ---- Autoscaler ---- */
+#autoBar{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+#autoBar span{flex:1}
+#autoBar button{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:12px;color:var(--txt);white-space:nowrap}
+#autoBar button.on{border-color:var(--green);color:var(--green)}
+.mbox h5{font-size:12px;letter-spacing:.1em;color:var(--dim);margin:14px 0 8px}
+.au-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.au-g.q{grid-template-columns:repeat(4,1fr)}.au-g.q .tcard{text-align:center;padding:9px 4px}
+.au-b.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.au-p{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.au-p button{display:flex;justify-content:space-between;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12px}
+.au-p b{color:var(--dim)}.au-p .p1{border-color:var(--green)}.au-p .p1 b{color:var(--green)}.au-p .p-1 b{color:var(--red)}.au-p .p-1 span{opacity:.5}
+
+@media (min-width:1001px) and (max-width:1390px){#app{grid-template-columns:232px 1fr 396px}}
+@media (max-width:1000px){
+  #gauche{display:contents}
+  #sys{flex:none}#todo{flex:0 0 auto;display:flex}#todo h3{display:none}#todo .g{border-top:0;border-left:1px solid var(--line);width:220px}
+  #msgs{position:static;border:0;background:none;height:0;overflow:visible;display:contents}#msgs:has(#feed:empty)::before{content:none}
+  #feed{position:fixed;inset:auto auto 16px 16px;width:min(380px,calc(100vw - 32px));padding:0}
+  #feed .msg:not(:last-child){display:none}
+  #feed .msg{max-height:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+}
+@media (max-width:600px){#skills{translate:none;gap:10px}#hintClick{top:auto;letter-spacing:0}.au-p{grid-template-columns:1fr}}
+/* offres de contrat compactes */
+#gCt #ctOff .offer{padding:4px 8px;font-size:12px;line-height:1.35}#ctOff .offer small{display:inline;margin-left:6px;font-size:11.5px;white-space:nowrap}
+.mi small,.q11s small,.obj small{font-size:11.5px}

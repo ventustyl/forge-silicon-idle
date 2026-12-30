@@ -9,10 +9,10 @@ body.lowfx #banner.show{animation:banLow 2.6s forwards}
   #app{grid-template-rows:auto 60vh auto auto;padding:6px;gap:6px}
   #skills{left:50%;top:auto;bottom:46px;translate:-50% 0;flex-direction:row;gap:10px}
   .sk{width:44px;height:44px;font-size:17px}
-  #hintClick{bottom:auto;top:58px;font-size:10px;letter-spacing:.1em;white-space:nowrap}
+  #hintClick{bottom:auto;top:58px;font-size:12px;letter-spacing:.1em;white-space:nowrap}
   .card{grid-template-columns:32px 1fr auto;gap:8px}
   .buy{min-width:80px}
-  #chapter{font-size:10px}
+  #chapter{font-size:12px}
 }
 @media (max-width:1000px){
   html,body{overflow:auto}

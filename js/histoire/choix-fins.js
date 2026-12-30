@@ -52,7 +52,7 @@ const ENDS={
 };
 function ending(force){
   const k=karma(),e=force||(oriReady()&&!S.ends.ori?'ori':k>=4&&S.qDone.krell&&S.bossWins>=3?'ally':k>=4?'sym':k<=-4?'mono':'neu');S.ending=e;S.ends[e]=1;const E=ENDS[e];applySkin();note('🧠','Fin obtenue : '+E.t);sfx('cine');
-  modal(`<h2 style="color:${E.c}">🧠 FIN · ${E.t}</h2><p>${E.txt}</p>${epilogues()}<p style="font-size:11px">Karma de tes choix : ${k>0?'+':''}${k} · ${Object.keys(S.ends).length}/${Object.keys(ENDS).length} fins découvertes.<br>Après un Éveil, tu pourras refaire tes choix pour voir les autres fins.${S.ends.ori?'':'<br>Une fin cachée attend ceux qui fouillent les archives de Forge…'}<br><br>Merci d'avoir joué à FORGE. Le mode infini reste ouvert.</p>
+  modal(`<h2 style="color:${E.c}">🧠 FIN · ${E.t}</h2><p>${E.txt}</p>${epilogues()}<p style="font-size:12.5px">Karma de tes choix : ${k>0?'+':''}${k} · ${Object.keys(S.ends).length}/${Object.keys(ENDS).length} fins découvertes.<br>Après un Éveil, tu pourras refaire tes choix pour voir les autres fins.${S.ends.ori?'':'<br>Une fin cachée attend ceux qui fouillent les archives de Forge…'}<br><br>Merci d'avoir joué à FORGE. Le mode infini reste ouvert.</p>
   <div class="row"><button class="bigbtn" onclick="closeModal()">CONTINUER</button></div>`);confetti();confetti();
 }
 

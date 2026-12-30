@@ -8,7 +8,7 @@
 
 Gratuit · en français · sans compte ni installation
 
-![La puce en pleine charge : deux clusters, des requêtes VIP et la boutique d'améliorations](captures/puce.jpg)
+![La puce en pleine charge : deux clusters, les objectifs à gauche et la boutique d'améliorations à droite](captures/puce.jpg)
 
 </div>
 
@@ -58,7 +58,7 @@ La puce continue de travailler quand tu fermes l'onglet : tes gains t'attendent 
 
 ## Confort et accessibilité
 
-Les options proposent un mode daltonien, un texte agrandi, des effets réduits, le maintien de la barre d'espace et un volume séparé pour les effets, l'ambiance et la musique. L'affichage s'adapte aux petits écrans.
+Les options proposent un mode daltonien, un texte agrandi, la vitesse des dialogues, des effets réduits, le maintien de la barre d'espace et un volume séparé pour les effets, l'ambiance et la musique. L'affichage s'adapte aux petits écrans.
 
 ## Sauvegarde
 
