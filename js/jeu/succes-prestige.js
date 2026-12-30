@@ -10,7 +10,7 @@ function checkAch(){
 // run challenges: a handicap for the next run, wafers x2 at the tape-out that ends it
 const CHAL={'':['Aucun','Run normal'],noclick:['Sans les mains','Clics manuels désactivés'],hot:['Canicule','Chaleur x2'],thin:['Fibre coupée','Demande x0.5'],nocl:['Monolithe','Un seul cluster, aucun nouveau die'],rush:['Contre la montre','Tape-out en moins de 20 min, sinon défi perdu']};
 function tapeout(){
-  const w=waferGain();if(w<1)return;const ww=Math.round((w+(S.choice.army==='b'?1:0))*(S.chal?2:1)*v10Waf()*tmul('waf'));let pick='';
+  const w=waferGain();if(w<1)return;const ww=Math.round((w+(S.choice.army==='b'?1:0))*(S.chal?2:1)*v10Waf()*tmul('waf')*(ascR(7)?1.5:1));let pick='';
   modal(`<h2 style="color:var(--violet)">◈ TAPE-OUT</h2><p>On grave une nouvelle génération de NEURON. Argent, matériel et clusters repartent de zéro.<br>Tu gagnes <b style="color:var(--violet)">${ww} wafers</b>${S.chal?' (x2 : défi « '+CHAL[S.chal][0]+' » réussi !)':''}.</p>
   ${runSummary()}<h5 style="font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px">DÉFI POUR LE PROCHAIN RUN · WAFERS x2 AU TAPE-OUT SUIVANT</h5>
   <div class="skins" id="chals">${Object.entries(CHAL).map(([k,c])=>`<button class="skin ${k===''?'on':''}" data-ch="${k}"><b style="display:block;font-size:12.5px">${S.chalDone[k]?'✔ ':''}${c[0]}</b>${c[1]}</button>`).join('')}</div>
@@ -37,7 +37,7 @@ function awaken(){
   modal(`<h2 style="color:#ff4d9e">✦ ÉVEIL</h2><p>NEURON va se réécrire. Tu perds wafers, tape-outs, R&D et matériel.<br>Tu gagnes <b style="color:#ff4d9e">${g} Synapses</b> : revenus x${1+S.syn} → <b>x${1+S.syn+g}</b>, et de nouveaux paliers.</p>
   <div class="row"><button class="bigbtn p" id="aY">S'ÉVEILLER</button><button class="bigbtn n" onclick="closeModal()">PAS ENCORE</button></div>`);
   $('#aY').onclick=()=>{
-    statRun('e',g);S.syn+=g;S.wafers=0;S.waferLife=0;S.tapeouts=0;S.res=S.syn>=1?{autobuy:1}:{};resetRun();
+    statRun('e',g);S.syn+=g;S.wafers=0;S.waferLife=0;S.v13.wl0=0;S.tapeouts=0;S.res=S.syn>=1?{autobuy:1}:{};resetRun();
     closeModal();banner('ÉVEIL · '+S.syn+' ✦','#ff4d9e');confetti();confetti();sfx('event');shake();
     awakeStory();calc();renderShop(true);save();
   };

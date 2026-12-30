@@ -58,8 +58,8 @@ function draw(dt,now){
   L.dies.forEach((d,i)=>{
     const col=CL_COL[i];
     cx.font='600 11px JetBrains Mono';cx.fillStyle=d.ghost?'#7f979f':col;cx.textAlign='left';
-    {const n='C'+(i+1),c=!d.ghost&&S.cl[i],t=c&&ty(i).n,f=c&&ghz(i).toFixed(2)+' GHz'; // le libellé le plus complet qui tient au-dessus de la puce
-     const o=d.ghost?['🔒 '+n+'  '+$f(CL_COST[i]),'🔒 '+$f(CL_COST[i])]:[`${n} · ${t} · ${c.cores} CŒUR${c.cores>1?'S':''} · ${f}`,`${n} · ${t} · ${c.cores}c · ${f}`,`${n} · ${t} · ${f}`,`${n} · ${t}`,n];
+    {const n='C'+(i+1),c=!d.ghost&&S.cl[i],t=c&&ty(i).n,f=c&&(gvF(i)?gvNom(gvF(i))+' · ':'')+ghz(i).toFixed(2)+' GHz'; // le libellé le plus complet qui tient au-dessus de la puce
+     const o=d.ghost?['🔒 '+n+'  '+$f(CL_COST[i]),'🔒 '+$f(CL_COST[i])]:[`${n} · ${t} · ${c.cores} CŒUR${c.cores>1?'S':''} · ${f}`,`${n} · ${t} · ${c.cores}c · ${f}`,`${n} · ${t} · ${f}`,...(gvF(i)?[`${n} · ${t} · ${gvNom(gvF(i))}`,`${n} · ${gvNom(gvF(i))}`]:[]),`${n} · ${t}`,n];
      cx.fillText(o.find(x=>cx.measureText(x).width<=d.s)||o[o.length-1],d.x,d.y-10)}
     if(!d.ghost){ // gold package pins
       const np=12,ps=d.s/np;cx.fillStyle='rgba(201,162,74,.6)';
@@ -78,6 +78,7 @@ function draw(dt,now){
     }
     rr(d.x,d.y,d.s,d.s,10);cx.setLineDash(d.ghost?[5,5]:[]);cx.strokeStyle=d.ghost?'#2a3a40':(T.temp>82?`rgba(255,77,94,${.5+.5*Math.sin(now/100)})`:col+'88');cx.lineWidth=1.5;cx.stroke();cx.setLineDash([]);
     if(d.ghost)return;
+    finDie(i,d,now);const fin=gvF(i);
     const cores=S.cl[i].cores;
     if(T.seen[i]===undefined||cores<T.seen[i])T.seen[i]=cores;
     for(;T.seen[i]<cores;T.seen[i]++){T.pop[i][T.seen[i]]=1;const c=cell(i,T.seen[i]);burst(c.x,c.y,14,col)}
@@ -96,7 +97,8 @@ function draw(dt,now){
         cx.strokeStyle=hexA(col,.6+f*.4);cx.lineWidth=1;cx.stroke();
         // inner detail depends on architecture: CPU 2x2 blocks, GPU shader stripes, TPU systolic dot matrix
         cx.fillStyle=hexA('#000000',.35);const q=s*.18,kind=S.cl[i].t||'cpu';
-        if(kind==='gpu'){for(let a=0;a<4;a++)cx.fillRect(c.x-s*.32+a*s*.17,c.y-s*.3,s*.1,s*.5)}
+        if(fin)finCoeur(fin,c,s,kind);
+        else if(kind==='gpu'){for(let a=0;a<4;a++)cx.fillRect(c.x-s*.32+a*s*.17,c.y-s*.3,s*.1,s*.5)}
         else if(kind==='tpu'){for(let a=0;a<3;a++)for(let b=0;b<3;b++){cx.beginPath();cx.arc(c.x-s*.22+a*s*.22,c.y-s*.2+b*s*.17,s*.055,0,7);cx.fill()}}
         else for(let a=0;a<2;a++)for(let b=0;b<2;b++)cx.fillRect(c.x-s*.3+a*s*.32,c.y-s*.32+b*s*.3,q*1.3,q);
         cx.fillStyle=hexA(col,.9);cx.fillRect(c.x-s*.35,c.y+s*.28,s*.7*(.3+.7*T.util),2);

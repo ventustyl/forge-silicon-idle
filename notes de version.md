@@ -2,6 +2,18 @@
 
 La version la plus récente est en haut. La numérotation repart de la V1 avec le jeu en fichiers séparés.
 
+## V14 — 30 décembre 2026
+
+- Nouvelle musique électro en boucle, avec réverbération : 70 secondes sans coupure, une variante par lieu de l'histoire, plus rapide pendant un raid. Volume discret, réglable dans ⚙ Options.
+- Le bourdonnement grave permanent est retiré. Le souffle des ventilateurs reste quand la puce chauffe (⚙ Options, « Ambiance »).
+
+## V13 — 30 décembre 2026
+
+- Finesses de gravure : un cluster plein (16 cœurs, horloge 60) se regrave plus fin, sans limite. Il repart à zéro, plus puissant, avec un nouvel aspect ; la finesse est gardée après un tape-out ou un Éveil.
+- Ascension : après la fin, des paliers sans fin avec contraintes, 10 récompenses uniques et ton record. Quitter un palier ne coûte rien.
+- Éveil freiné : les Synapses se gagnent moins vite au-delà de 25, et les wafers rapportent moins au-delà d'un million. Ce que tu possédais est conservé.
+- Lien « by ventustyl » en bas à droite.
+
 ## V12 — 30 décembre 2026
 
 - Scène dégagée : compétences dans une barre sous la puce, messages dans leur propre cadre, plus de textes superposés dans le moniteur.

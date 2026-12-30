@@ -6,26 +6,21 @@ function sfx(k){
   if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
   const P={click:[[520+T.combo*80,.05,'square',.04]],buy:[[440,.06,'triangle',.08],[880,.08,'triangle',.06,.05]],no:[[140,.1,'sawtooth',.05]],
     event:[[523,.1,'triangle',.08],[659,.1,'triangle',.08,.08],[784,.18,'triangle',.08,.16]],gold:[[1200,.08,'sine',.06],[1600,.1,'sine',.05,.07]],
-    bad:[[220,.2,'sawtooth',.06],[160,.25,'sawtooth',.06,.15]],cine:[[55,1.4,'sine',.18],[110,1.2,'triangle',.05],[220,.9,'sine',.03,.25],[330,.9,'sine',.025,.5],[440,1.1,'sine',.02,.75]],frag:[[1800,.05,'square',.02],[600,.06,'square',.02,.05],[2400,.08,'sine',.03,.1]],key:[[1400+Math.random()*400,.015,'square',.012]],
+    bad:[[220,.2,'sawtooth',.06],[160,.25,'sawtooth',.06,.15]],cine:[[110,1.2,'triangle',.05],[220,.9,'sine',.03,.25],[330,.9,'sine',.025,.5],[440,1.1,'sine',.02,.75]],frag:[[1800,.05,'square',.02],[600,.06,'square',.02,.05],[2400,.08,'sine',.03,.1]],key:[[1400+Math.random()*400,.015,'square',.012]],
     ok:[[660,.06,'triangle',.06],[990,.1,'triangle',.06,.06]],lvl:[[523,.12,'triangle',.07],[659,.12,'triangle',.07,.09],[784,.12,'triangle',.07,.18],[1047,.35,'triangle',.08,.27],[1568,.4,'sine',.03,.3]],ach:[[988,.08,'square',.04],[1319,.15,'square',.04,.08]],msg:[[700,.03,'sine',.03]],tick:[[900,.02,'sine',.02]],alarm:[[880,.12,'sine',.025],[660,.14,'sine',.025,.18]]}[k]||[];
   const t0=AC.currentTime;
   for(const [f,d,type,v,dl=0] of P){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t0+dl);g.gain.exponentialRampToValueAtTime(.0001,t0+dl+d);o.connect(g).connect(bus().s);o.start(t0+dl);o.stop(t0+dl+d+.02)}
 }
-// ambient: hum follows clock & load, fan noise follows temperature, soft alarm while throttling
+// ambiance : le souffle des ventilateurs suit la température, alarme douce quand la puce se bride
 let AMB=null;
 function ambTick(){
   if(!AC)return;
   if(!AMB){
-    const hum=AC.createOscillator(),hum2=AC.createOscillator(),lp=AC.createBiquadFilter(),hg=AC.createGain();
-    hum.type='sawtooth';hum2.type='sine';lp.type='lowpass';lp.frequency.value=300;hg.gain.value=0;
-    hum.connect(lp).connect(hg);hum2.connect(hg);hg.connect(bus().a);
     const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
     const ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();ns.buffer=nb;ns.loop=true;bp.type='bandpass';bp.Q.value=.7;ng.gain.value=0;
-    ns.connect(bp).connect(ng).connect(bus().a);hum.start();hum2.start();ns.start();AMB={hum,hum2,lp,hg,bp,ng,alarm:0};
+    ns.connect(bp).connect(ng).connect(bus().a);ns.start();AMB={bp,ng,alarm:0};
   }
-  const t=AC.currentTime,on=S.sound?1:0,f=45+D.avgGhz*12;
-  AMB.hum.frequency.setTargetAtTime(f,t,.3);AMB.hum2.frequency.setTargetAtTime(f*2,t,.3);AMB.lp.frequency.setTargetAtTime(200+600*T.util,t,.3);
-  AMB.hg.gain.setTargetAtTime(on*(.006+.02*T.util),t,.3);
+  const t=AC.currentTime,on=S.sound?1:0;
   AMB.bp.frequency.setTargetAtTime(800+20*T.temp,t,.5);AMB.ng.gain.setTargetAtTime(on*clamp((T.temp-35)/60,0,1)*.03,t,.5);
   if(D.thr<1&&S.sound&&S.time>AMB.alarm){AMB.alarm=S.time+1.6;sfx('alarm')}
   musTick();

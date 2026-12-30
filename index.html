@@ -20,12 +20,13 @@
 <link rel="stylesheet" href="css/statistiques.css">
 <link rel="stylesheet" href="css/archives.css">
 <link rel="stylesheet" href="css/a-faire.css">
+<link rel="stylesheet" href="css/gravure.css">
 <link rel="stylesheet" href="css/ecran-titre.css">
 </head>
 <body>
 <div id="titre" class="on"><canvas id="tiCv"></canvas>
   <div class="ti-bas"><h1 class="ti-logo">FORGE</h1><div class="ti-sous">SILICON IDLE</div><div class="ti-zone" id="tiZone"><button id="tiGo">CLIQUE POUR COMMENCER</button></div></div>
-  <div class="ti-opt"><button class="hbtn" id="tiSon" title="Son" aria-label="Son">🔊</button><button class="hbtn" id="tiPlein" title="Plein écran" aria-label="Plein écran">⛶</button></div></div>
+  <div class="ti-opt"><button class="hbtn" id="tiSon" title="Son" aria-label="Son">🔊</button><button class="hbtn" id="tiPlein" title="Plein écran" aria-label="Plein écran">⛶</button></div><a class="sign" id="tiSign" href="https://github.com/ventustyl" target="_blank" rel="noopener noreferrer">by ventustyl</a></div>
 <div id="app">
   <header>
     <div class="logo">FORGE<small>SILICON IDLE</small></div>
@@ -46,6 +47,7 @@
   <aside id="sys">
     <div id="todo"><h3>À FAIRE</h3>
     <div class="g" id="gMain" style="display:none"></div>
+    <div class="g" id="gAsc" style="display:none"><h4 id="ascT"></h4><div class="s" id="ascM"></div><div class="bar"><i id="bAscP"></i></div><div class="s" id="ascV"></div></div>
     <div class="g" id="gPin" style="display:none"><h4>📌 ÉPINGLÉS</h4><div id="pinL"></div></div>
     <div class="g" id="gCt" style="display:none"><h4>📜 CONTRAT</h4><div id="ctOff"></div><div id="ctTxt"></div><div class="bar"><i id="bCt"></i></div><div class="s" id="sCt"></div></div>
     <div class="g repli" id="gMis" style="display:none"><button class="rep-h" data-rep="mis"><span id="misH">🎯 MISSIONS</span><i>▾</i></button><div id="misList"></div></div>
@@ -89,6 +91,7 @@
     <div class="mode" id="modeBar">ACHAT <button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="100">x100</button><button data-m="0">MAX</button><button data-m="-1" title="Acheter jusqu'au prochain palier">PALIER</button></div>
     <div id="autoBar" style="display:none"></div>
     <div id="list"></div>
+    <a class="sign" href="https://github.com/ventustyl" target="_blank" rel="noopener noreferrer">by ventustyl</a>
   </section>
 </div>
 <div id="arbre" role="dialog" aria-label="Arbre des talents"></div>
@@ -137,6 +140,7 @@
 <script src="js/histoire/terminal.js"></script>
 <script src="js/jeu/dilemmes-minijeux.js"></script>
 <script src="js/interface/graphiques.js"></script>
+<script src="js/interface/musique-boucle.js"></script>
 <script src="js/interface/musique.js"></script>
 <script src="js/rendu/decors.js"></script>
 <script src="js/rendu/code-tape.js"></script>
@@ -161,6 +165,9 @@
 <script src="js/interface/onglet-histoire.js"></script>
 <script src="js/interface/a-faire.js"></script>
 <script src="js/interface/autoscaler.js"></script>
+<script src="js/jeu/gravure.js"></script>
+<script src="js/jeu/ascension.js"></script>
+<script src="js/rendu/finesse.js"></script>
 <script src="js/interface/arbre-talents.js"></script>
 <script src="js/interface/statistiques.js"></script>
 <script src="js/interface/archives.js"></script>

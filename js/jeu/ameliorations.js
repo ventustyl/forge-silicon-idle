@@ -18,7 +18,7 @@ $('#bFull').onclick=toggleFull;
 function v8Saved(){const i=$('#saveI');if(!i)return;i.classList.add('on');clearTimeout(i._t);i._t=setTimeout(()=>i.classList.remove('on'),1200)}
 /* ---- #27 titres de niveau ---- */
 const TITLES=[[1,'Stagiaire'],[3,'Bricoleuse'],[6,'Technicienne'],[10,'Ingénieure'],[15,'Architecte'],[20,'Visionnaire'],[25,'Légende du silicium'],[32,'Oracle'],[40,'Démiurge'],[50,'Constellation'],[65,'Infinie']];
-const lvTitle=lv=>TITLES.filter(t=>lv>=t[0]).pop()[1];
+const lvTitle=lv=>ascR(10)?'Maître fondeur':TITLES.filter(t=>lv>=t[0]).pop()[1];
 /* ---- #42 onde de choc au passage de niveau ---- */
 function v8Shock(lv){vib([40,40,80]);if(L.dies&&L.dies[0]){const d=L.dies[0],x=d.x+d.s/2,y=d.y+d.s/2;for(let k=0;k<3;k++)setTimeout(()=>rings.push({x,y,r:10,life:1.4,c:'255,216,77'}),k*140);burst(x,y,50,'#ffd84d')}
   const t=TITLES.find(t=>t[0]===lv);if(t&&lv>1)setTimeout(()=>{toast('🎖 NOUVEAU TITRE',t[1],'#ffd84d');note('🎖','Nouveau titre : '+t[1])},2700)}

@@ -26,6 +26,7 @@ C'est un jeu idle où l'on regarde vraiment la machine travailler. Les requêtes
 - **Une histoire en neuf chapitres.** Des personnages, des quêtes, des dilemmes et plusieurs fins selon tes choix.
 - **Toujours quelque chose à faire.** Contrats, requêtes VIP, bugs à écraser, mini-jeux, raids et boss.
 - **De quoi recommencer.** Le tape-out relance une nouvelle génération de puce et finance la R&D. Des défis et plus de 130 succès font le reste.
+- **Pas de plafond.** Un cluster plein se regrave toujours plus fin, et des paliers d'ascension t'attendent après la fin de l'histoire.
 - **Un arbre de 88 talents.** Quatre branches, des anneaux à ouvrir au fil de la partie, et des points que tu peux reprendre gratuitement quand tu veux.
 - **Des statistiques pour les curieux.** Revenus, records, habitudes de jeu : tout est compté, même la distance parcourue par ton doigt.
 - **Un monde au-delà de la puce.** Plus tard, tu géreras aussi l'énergie, le silicium, les données et des expéditions lointaines.

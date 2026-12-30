@@ -86,6 +86,7 @@ function ecranTitre(lancer){
     e.stopImmediatePropagation(); // aucun raccourci du jeu pendant l'écran titre
     if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
     const f=document.activeElement,ok=e.key==='Enter'||e.code==='Space';
+    if(e.key==='Enter'&&f.id==='tiSign')return;
     if(ok&&el.contains(f)&&f.tagName==='BUTTON'){e.preventDefault();f.click();return}
     if(!el.classList.contains('menu')){if(ok){e.preventDefault();commencer()}return}
     const bs=[...zone.querySelectorAll('button:enabled')],i=bs.indexOf(f),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
@@ -97,7 +98,9 @@ function ecranTitre(lancer){
   son.onclick=e=>{e.stopPropagation();$('#bSound').click();icone();sfx('msg')};
   $('#tiPlein').onclick=e=>{e.stopPropagation();toggleFull()};
   $('#tiGo').textContent=(TOUCH?'TOUCHE':'CLIQUE')+' POUR '+(partie?'POURSUIVRE':'COMMENCER');
+  $('#tiSign').onclick=e=>e.stopPropagation();
   el.onclick=commencer;
   addEventListener('keydown',clavier,true);addEventListener('resize',taille);
   taille();requestAnimationFrame(boucle);
+  if(S.sound&&S.music&&(S.vol||{}).mu>0)musPrepare(locOf());
 }

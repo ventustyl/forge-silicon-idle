@@ -36,7 +36,7 @@ function frame(now){
     T.rate=T.rate?T.rate*.6+T.earnAcc/acc1*.4:T.earnAcc/acc1;T.earnAcc=0;acc1=0;
     T.hist.push(T.rate);if(T.hist.length>600)T.hist.shift();
     if(++S.rh.acc>=S.rh.s){S.rh.acc=0;S.rh.p.push(T.rate);if(S.rh.p.length>=240){S.rh.p=S.rh.p.filter((_,i)=>i%2===0);S.rh.s*=2}}
-    checkStory();checkAch();pastilles();tickMissions();tickQuests();tickInter();tickTrial();tickSecrets();
+    checkStory();checkAch();pastilles();tickMissions();tickQuests();tickInter();tickTrial();tickSecrets();tickV13();
     if(R('autobuy')&&S.autoOn){const best=autoPick();
       if(best){const m=S.mode;S.mode=1;buy(best[0],best[1],true);S.mode=m}}
   }

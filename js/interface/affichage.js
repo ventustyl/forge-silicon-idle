@@ -36,25 +36,26 @@ function guideTarget(){
 function renderShop(force){
   if(T.tab==='world'){renderWorld(force);return}if(T.tab==='story'){renderStory(force);return}
   const L=$('#list');
-  const sig=T.tab+S.chapter+'|'+S.cl.length+'|'+S.mode+'|'+(T.tab==='log'?S.log.length:'')+(T.tab==='ach'?achCount():'')+(T.tab==='codex'?S.v9.th.length+'/'+Object.keys(S.codex).length+JSON.stringify(S.aff)+S.njournal.length:'')+(T.tab==='rd'?JSON.stringify(S.res)+S.wafers+S.autoOn+S.syn+synGain()+waferGain():'')+(T.tab==='arc'?Object.keys(S.arc).length+'/'+Object.keys(S.arcRead).length:'')+(T.tab==='tal'?JSON.stringify(S.rpg.tal)+ptsFree()+S.rpg.lv+JSON.stringify(S.rpg.car)+RINGS.map(r=>+r.ok()).join(''):'');
+  const sig=T.tab+(T.tab==='hw'?gvSig():'')+S.chapter+'|'+S.cl.length+'|'+S.mode+'|'+(T.tab==='log'?S.log.length:'')+(T.tab==='ach'?achCount():'')+(T.tab==='codex'?S.v9.th.length+'/'+Object.keys(S.codex).length+JSON.stringify(S.aff)+S.njournal.length:'')+(T.tab==='rd'?JSON.stringify(S.res)+S.wafers+S.autoOn+S.syn+synGain()+waferGain()+asc().n+'/'+asc().max+ascOuvert():'')+(T.tab==='arc'?Object.keys(S.arc).length+'/'+Object.keys(S.arcRead).length:'')+(T.tab==='tal'?JSON.stringify(S.rpg.tal)+ptsFree()+S.rpg.lv+JSON.stringify(S.rpg.car)+RINGS.map(r=>+r.ok()).join(''):'');
   if(force||sig!==lastSig){
     lastSig=sig;let h='';
     if(T.tab==='hw'){
+      h+=gvCartes();
       for(const [u,i] of hwItems()){
         const lock=S.chapter<u.ch;
         if(lock&&S.chapter<u.ch-1)continue;
-        const tag=u.per?`<span class="tag" style="color:${CL_COL[i]}">C${i+1}·${ty(i).n}</span>`:'';
+        const tag=u.per?`<span class="tag" style="color:${CL_COL[i]}">C${i+1}·${ty(i).n}${gvF(i)?'·'+gvNom(gvF(i)):''}</span>`:'';
         h+=`<div class="card ${lock?'locked':''}" data-k="${u.id}:${i}"><div class="ic" style="${u.per?'color:'+CL_COL[i]:''}">${lock?'🔒':u.ic}</div>
         <div><div class="t">${tag}${u.name}</div><div class="d">${lock?'Débloqué au chapitre '+(u.ch+1):u.d}</div><div class="e"></div></div>
         <button class="buy" ${lock?'disabled':''}>—</button></div>`;
       }
     }else if(T.tab==='rd'){
-      const w=waferGain();
-      if(S.chapter>=6||S.syn){const sg=synGain();
-        h+=`<div class="prest syn"><h3>✦ ÉVEIL</h3><p>NEURON se réécrit lui-même. Wafers, tape-outs, R&D et matériel repartent de zéro.<br>Gain : <b style="color:#ff4d9e">${sg} Synapses</b> (1 par √(wafers à vie / 1000))<br>Synapses : ${S.syn} → revenus x${1+S.syn}</p>
+      const w=waferGain();h+=ascBloc();
+      if(asc().n);else if(S.chapter>=6||S.syn){const sg=synGain();
+        h+=`<div class="prest syn"><h3>✦ ÉVEIL</h3><p>NEURON se réécrit lui-même. Wafers, tape-outs, R&D et matériel repartent de zéro.<br>Gain : <b style="color:#ff4d9e">${sg} Synapses</b> (tes wafers à vie, de moins en moins au-delà de 25)<br>Synapses : ${S.syn} → revenus x${1+S.syn}</p>
         <div style="font-size:12px;text-align:left;margin:0 0 10px;line-height:1.7">${SYN.map(([n,t])=>`<div style="color:${S.syn>=n?'#ff4d9e':'var(--dim)'}">${S.syn>=n?'✔':'○'} ${n} ✦ — ${t}</div>`).join('')}</div>
         <button class="bigbtn p" id="bAwake" ${sg<1?'disabled':''}>S'ÉVEILLER (+${sg} ✦)</button></div>`}
-      h+=`<div class="prest"><h3>◈ TAPE-OUT</h3><p>Repars de zéro avec une nouvelle génération de puce.<br>Gain actuel : <b style="color:var(--violet)">${w} wafers</b> · prochain à ${$f(((w+1)**2)*1e6)} gagnés ce run.<br>Wafers à vie : ${S.waferLife} → +${S.waferLife*5}% revenus</p><button class="bigbtn" id="bTape" ${w<1?'disabled':''}>GRAVER (+${w} ◈)</button></div><div class="section">RECHERCHE · ${S.wafers} ◈ DISPONIBLES</div>`+rdTree();
+      h+=(asc().n?'':`<div class="prest"><h3>◈ TAPE-OUT</h3><p>Repars de zéro avec une nouvelle génération de puce.<br>Gain actuel : <b style="color:var(--violet)">${w} wafers</b> · prochain à ${$f(((w+1)**2)*1e6)} gagnés ce run.<br>Wafers à vie : ${S.waferLife} → revenus x${fmt(wafMul())}</p><button class="bigbtn" id="bTape" ${w<1?'disabled':''}>GRAVER (+${w} ◈)</button></div>`)+`<div class="section">RECHERCHE · ${S.wafers} ◈ DISPONIBLES</div>`+rdTree();
       BR.forEach(([bn,bc],b)=>{
         h+=`<div class="section br" style="--c:${bc}">▸ ${bn}</div><div class="branch" style="--c:${bc}">`;
         for(const r of RD.filter(x=>x.b===b)){
@@ -83,6 +84,7 @@ function renderShop(force){
     L.innerHTML=h;
     if($('#bTape'))$('#bTape').onclick=tapeout;
     if($('#bAwake'))$('#bAwake').onclick=awaken;
+    if($('#bAsc'))$('#bAsc').onclick=()=>{if(!asc().n)ascGo();else ascFin(false)};
   }
   if(T.tab==='hw'){
     const base=steadyIncome(),rows=[],guide=guideTarget();let best=null;
@@ -93,11 +95,11 @@ function renderShop(force){
       if(!mx){r.g=gainOf(u,+i,base);r.c=upCost(u,+i,l);if(r.g>0&&(!best||r.g/r.c>best.g/best.c))best=r}
       rows.push(r);
     });
-    calc();
+    calc();gvMaj(L);
     for(const {el,u,i,mx,g,c} of rows){
       const b=batch(u,i),btn=el.lastElementChild,isG=el.dataset.k===guide,isBest=!guide&&best&&best.el===el;
       el.classList.toggle('best',isBest);el.classList.toggle('guide',isG);
-      el.querySelector('.e').innerHTML=mx?'<b>MAX</b>':u.eff(i)+msTag(u)+`<span class="roi">${isG?'<span class="best-tag">★ À ACHETER POUR LA QUÊTE</span> ':isBest?'<span class="best-tag">★ MEILLEUR ACHAT</span> ':''}${g>0?'+'+$f(g)+'/s · rentable en '+dur(c/g):isG?'il servira dès que la demande montera':'pas utile pour l\'instant'}${!mx&&b.cost>S.money&&T.rate>0?' · ⏳ '+dur((b.cost-S.money)/T.rate):''}</span>`;
+      el.querySelector('.e').innerHTML=mx?'<b>MAX</b>'+(u.per?gvPlein(i)?' · prêt à être regravé':u.id==='cores'?` · horloge ${S.cl[i].clock}/${GV_CK} avant la regravure`:'':''):u.eff(i)+msTag(u)+`<span class="roi">${isG?'<span class="best-tag">★ À ACHETER POUR LA QUÊTE</span> ':isBest?'<span class="best-tag">★ MEILLEUR ACHAT</span> ':''}${g>0?'+'+$f(g)+'/s · rentable en '+dur(c/g):isG?'il servira dès que la demande montera':'pas utile pour l\'instant'}${!mx&&b.cost>S.money&&T.rate>0?' · ⏳ '+dur((b.cost-S.money)/T.rate):''}</span>`;
       btn.className='buy '+(mx?'max':b.cost<=S.money?'ok':'');btn.style.setProperty('--pg',mx?1:clamp(S.money/b.cost,0,1));
       btn.textContent=mx?'MAX':(b.n>1?'x'+b.n+' ':'')+$f(b.cost);
     }
@@ -148,7 +150,7 @@ function renderHUD(){
   $('#sBuf').textContent=(T.dropping>0?'⚠ DÉBORDE · ':'')+'max '+fmt(D.buffer)+' tok';$('#gBuf').classList.toggle('hot',T.dropping>0);
   const bott=D.inRate>D.cap*1.02?'<span style="color:var(--orange)">CAPACITÉ</span> → cœurs/horloge':'<span style="color:var(--cyan)">DEMANDE</span> → uplink/tokenizer';
   $('#bottleneck').innerHTML=`<span class="k">Demande</span> ${fmt(D.inRate)} tok/s<br><span class="k">Capacité</span> ${fmt(D.cap)} tok/s<br>${mo?'':`<span class="k">Charge</span> ${Math.round(T.util*100)}%<br>`}<span class="k">Goulot</span> ${bott}`+(D.syn.length?'<br><span class="k">Synergies</span> '+D.syn.map(s=>`<b title="${s.d}" style="color:var(--gold)">${s.n}</b>`).join(', '):'');
-  renderBuffs();renderSkills();renderMissions();renderRpg();renderCho();renderV8();renderTodo();renderAuto();ambTick();
+  renderBuffs();renderSkills();renderMissions();renderRpg();renderCho();renderV8();renderTodo();ascTodo();renderAuto();ambTick();
   const st=$('#stage');st.classList.toggle('frenzy',buff('income')>1);st.classList.toggle('od',buff('clock')>1);
 }
 

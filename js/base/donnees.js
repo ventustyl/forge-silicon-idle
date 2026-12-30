@@ -105,10 +105,10 @@ const RD=[
 ];
 const rdReq=r=>{const br=RD.filter(x=>x.b===r.b),p=br[br.indexOf(r)-1];return p&&R(p.id)<2?p:null};
 const SYN=[[1,'Autoscaler offert'],[2,'Bonus flottants x2 plus fréquents'],[3,'Compétences -25% de recharge'],[5,'Chaque run démarre avec 2 clusters'],[8,'+10 clics auto/s']];
-const synGain=()=>S.chapter>=6?Math.floor(Math.sqrt(S.waferLife/1000)*tmul('syn')):0;
+const synGain=()=>S.chapter>=6&&!asc().n?Math.floor(synDoux(Math.sqrt(S.waferLife/1000)*tmul('syn'))*(ascR(2)?1.25:1)):0;
 const comboCap=()=>5+R('combo')+tadd('combo');
-const skCd=s=>s.cd*(1-.1*R('reflex'))*(S.syn>=3?.75:1)*skM(s)*tmul('cd');
-const ctReward=()=>Math.max(D.base*30,30)*(1+.5*R('deal'))*(1+.3*spR('demo'))*(car(10)==='b'?1.4:1)*(S.qDone.lina?1.25:1)*v11Mul('ct')*tmul('ct')*(achCount()>=30?1.5:1)*((T.ct&&T.ct.rw)||1);
+const skCd=s=>s.cd*(1-.1*R('reflex'))*(S.syn>=3?.75:1)*skM(s)*tmul('cd')*(ascR(6)?.85:1);
+const ctReward=()=>Math.max(D.base*30,30)*(1+.5*R('deal'))*(1+.3*spR('demo'))*(car(10)==='b'?1.4:1)*(S.qDone.lina?1.25:1)*v11Mul('ct')*tmul('ct')*(ascR(9)?1.5:1)*(achCount()>=30?1.5:1)*((T.ct&&T.ct.rw)||1);
 const MILES=[[10,'4e emplacement de mission'],[20,'Bonus flottants +3s'],[30,'Contrats x1.5'],[45,'Tous les revenus x1.5']];
 const ACH=[
  ['hello','👋','Hello World','Traiter ton premier token',()=>S.tokens>=1],
